@@ -25,9 +25,10 @@ function saveSnapshot(server, files, kind) {
 function getResource(server, resource, kind) {
   if (resource === 'git/ref/heads/main') return Response.json({ object: { sha: server[`${kind}Head`] } });
   const sha = resource.split('/')[2]?.split('?')[0];
+  if (resource.startsWith('git/commits/')) return Response.json({ sha, tree: { sha: server.commits.get(sha)?.tree } });
   if (resource.startsWith('git/trees/')) {
     const tree = server.commits.get(sha)?.tree || sha;
-    return Response.json({ sha: tree, tree: server.trees.get(tree), truncated: server.truncated || false });
+    return Response.json({ sha, tree: server.trees.get(tree), truncated: server.truncated || false });
   }
   if (resource.startsWith('git/blobs/')) return Response.json({ sha, encoding: 'base64', content: server.blobs.get(sha) });
   throw new Error(`Unexpected synthetic read: ${resource}`);
