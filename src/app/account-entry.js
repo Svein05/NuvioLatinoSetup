@@ -10,6 +10,10 @@ import { whenDocumentReady } from '../shared/ui/when-document-ready.js';
 import { createAccountController } from '../pages/account/account-controller.js';
 import { accountServices } from './account-services.js';
 import { initPasswordToggles } from '../shared/ui/password-toggle.js';
+import { createAvatarPathsClient } from '../integrations/worker/avatar-paths-client.js';
+import { repairProfileAvatars } from '../workflows/repair-profile-avatars.js';
+
+const avatarPaths = createAvatarPathsClient({ baseUrl: CONFIG.WORKER_API_URL });
 
 export const accountController = createAccountController({
   client: NuvioClient,
@@ -21,6 +25,10 @@ export const accountController = createAccountController({
   }),
   resolveAvatarCdnUrl,
   recordAvatarUsage,
+  repairAvatars: context => repairProfileAvatars({ ...context, services: {
+    resolve: urls => avatarPaths.resolve(urls), client: NuvioClient, config: CONFIG,
+    notify: (message, type) => showToast(message, { type, containerId: 'latToastContainer', createContainer: true }),
+  } }),
   updateMetadataConfiguration,
   resolveOwnerInstanceUrl: (url) => metadataOwner(url)?.instanceUrl || url,
 });

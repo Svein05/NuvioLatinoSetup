@@ -13,13 +13,14 @@ function primaryGitHub() {
     const path = new URL(url).pathname;
     if (path.endsWith('/git/ref/heads/main') || options.method === 'PATCH') return Response.json({ object: { sha } });
     if (path.includes('/git/commits/')) return Response.json({ tree: { sha } });
+    if (path.includes('/git/trees/')) return Response.json({ tree: [] });
     return Response.json({ sha });
   });
 }
 
 it('keeps a confirmed primary publication successful when background enqueue fails', async () => {
   const jobs = [];
-  const stub = { enqueue: vi.fn().mockRejectedValue(new Error('synthetic unavailable coordinator')) };
+  const stub = { prepare: vi.fn().mockResolvedValue({}), confirmed: vi.fn().mockRejectedValue(new Error('synthetic unavailable coordinator')) };
   const env = { ...syncEnv, AVATAR_SYNC: { getByName: () => stub } };
   const response = await createWorker({ fetchImpl: primaryGitHub() }).fetch(request({
     addedFiles: [{ path: 'assets/profile_icons/Style/Hero.webp', base64: btoa('RIFF0000WEBPsynthetic') }],
@@ -27,7 +28,8 @@ it('keeps a confirmed primary publication successful when background enqueue fai
   const data = await response.json();
   expect(data).toMatchObject({ success: true, count: 1, sync: { status: 'pending' } });
   await Promise.all(jobs);
-  expect(stub.enqueue).toHaveBeenCalledOnce();
+  expect(stub.prepare).toHaveBeenCalledOnce();
+  expect(stub.confirmed).toHaveBeenCalledOnce();
 });
 
 it('leaves primary responses backward compatible when mirroring is disabled', async () => {

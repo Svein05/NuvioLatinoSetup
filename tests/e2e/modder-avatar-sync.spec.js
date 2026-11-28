@@ -36,7 +36,7 @@ test('shows pending progress, refreshes completion and links only the destinatio
   await expect(page.locator('#btnRetryAvatarSync')).toBeHidden();
   state.status = 'completed';
   await page.locator('#btnRefreshAvatarSync').click();
-  await expect(page.locator('#avatarSyncLabel')).toContainText('Avatares sincronizados');
+  await expect(page.locator('#avatarSyncLabel')).toContainText('Sin pendientes de sincronización');
   await expect(page.locator('#avatarSyncCommit')).toHaveAttribute('href', `https://github.com/holymolybaby/avatar-hub/commit/${sha}`);
 });
 

@@ -10,17 +10,19 @@ export function updateProfileHeader(root, state, resolveAvatar) {
   if (profile && name) name.textContent = profile.name;
 }
 
-export function createAccountProfiles({ root, state, client, config, resolveAvatarCdnUrl, activate, getSections }) {
+export function createAccountProfiles({ root, state, client, config, resolveAvatarCdnUrl, activate, getSections, repairAvatars }) {
   const render = () => renderProfilePopover({ root, state, resolveAvatarCdnUrl, onSelectProfile: select,
     onEditProfile: id => { if (!state.isSaving) openEditProfileModal({ root, state, profileId: id }); },
   });
-  async function fetchProfiles() {
+  async function fetchProfiles({ repair = false } = {}) {
     if (!state.session?.accessToken || !client?.getProfiles) return [];
     const session = state.session;
     showProfilesFeedback(root, { loading: true });
     try {
-    const profiles = await client.getProfiles({ apiUrl: config.NUVIO_API_URL,
+    let profiles = await client.getProfiles({ apiUrl: config.NUVIO_API_URL,
       apikey: config.NUVIO_PUBLIC_ANON_KEY, ...session });
+    if (state.session !== session) return [];
+    if (repair && repairAvatars) profiles = await repairAvatars({ profiles, session, isCurrent: () => state.session === session });
     if (state.session !== session) return [];
     state.profiles = profiles;
     if (!state.selectedProfileId && profiles.length) state.selectedProfileId = profiles[0].profile_index ?? profiles[0].id;
@@ -51,7 +53,7 @@ export function createAccountProfiles({ root, state, client, config, resolveAvat
     await getSections()?.load(state.selectedProfileId);
   }
   async function connected() {
-    await fetchProfiles(); render();
+    await fetchProfiles({ repair: true }); render();
     if (state.profiles.length) {
       showSelectProfilePrompt({ root, state, resolveAvatarCdnUrl, onSelectProfile: select });
       await select(state.profiles[0].profile_index ?? state.profiles[0].id);
