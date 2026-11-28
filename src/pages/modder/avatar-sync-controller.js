@@ -19,10 +19,10 @@ function renderSync(sync, canRetry) {
   const retry = sync.nextRetryAt ? ` Próximo intento: ${new Date(sync.nextRetryAt).toLocaleTimeString('es')}.` : '';
   document.getElementById('avatarSyncDetail').textContent = (sync.message
     || 'La copia se realiza en segundo plano y no bloquea las publicaciones del repositorio principal.') + progress + retry;
-  document.getElementById('btnRetryAvatarSync').classList.toggle('hidden', !(canRetry && sync.status === 'attention'));
+  document.getElementById('avatarSyncRetry').classList.toggle('hidden', !(canRetry && sync.status === 'attention'));
   const link = document.getElementById('avatarSyncCommit');
   const validLink = /^https:\/\/github\.com\/holymolybaby\/avatar-hub\/commit\/[a-f0-9]{40}$/.test(sync.commit || '');
-  link.classList.toggle('hidden', !validLink || sync.status !== 'completed');
+  document.getElementById('avatarSyncCommitWrapper').classList.toggle('hidden', !validLink || sync.status !== 'completed');
   if (validLink) link.href = sync.commit;
 }
 
