@@ -26,7 +26,7 @@ async function prepare(store, clients) {
   const edits = planChanges(files, target, manifest);
   if (!edits.length && manifest?.sourceRevision === revision) { complete(store, revision, head); return; }
   store.plan(files, edits, { phase: 'transfer', status: 'syncing', jobRevision: revision,
-    parent: head, baseTree: target.sha, candidate: null, refRejection: null, failures: 0, nextRetryAt: null });
+    parent: head, candidate: null, refRejection: null, failures: 0, nextRetryAt: null });
 }
 
 async function transfer(store, clients) {
@@ -47,7 +47,10 @@ async function publish(store, clients) {
   }
   const tree = store.edits().map(entry => ({ ...entry, mode: '100644', type: 'blob' }));
   tree.push({ path: MANIFEST_PATH, mode: '100644', type: 'blob', content: manifestContent(state.jobRevision, store.files()) });
-  const createdTree = await clients.target.request('git/trees', { method: 'POST', body: { base_tree: state.baseTree, tree } });
+  // GitHub tree reads can echo a commit SHA. Resolve the canonical tree from its commit.
+  const parent = await clients.target.request(`git/commits/${state.parent}`);
+  if (!validSha(parent.tree?.sha)) throw new SyncError('GitHub no confirmó el árbol base del destino.');
+  const createdTree = await clients.target.request('git/trees', { method: 'POST', body: { base_tree: parent.tree.sha, tree } });
   if (!validSha(createdTree.sha)) throw new SyncError('GitHub no confirmó el árbol de destino.');
   const commit = await clients.target.request('git/commits', { method: 'POST', body: {
     message: `chore(avatars): sync Nuvio avatars ${state.jobRevision.slice(0, 12)}`,

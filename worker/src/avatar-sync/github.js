@@ -50,7 +50,7 @@ export async function readTree(client, revision) {
   if (result.truncated || !Array.isArray(result.tree) || !validSha(result.sha)) {
     throw new SyncError('El árbol de archivos está incompleto; no se modificará el destino.', { permanent: true });
   }
-  return { sha: result.sha, entries: result.tree };
+  return { entries: result.tree };
 }
 
 export async function readBlob(client, sha) {

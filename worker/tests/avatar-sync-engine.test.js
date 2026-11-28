@@ -26,6 +26,16 @@ it('copies initially, preserves unrelated files, records hashes and avoids dupli
   expect(server.calls.filter(call => call.method === 'PATCH')).toHaveLength(1);
 });
 
+it('resolves the canonical base tree when GitHub echoes a commit SHA in a tree read', async () => {
+  const server = createSyntheticGitHub();
+  const parent = server.targetHead;
+  const canonicalTree = server.commits.get(parent).tree;
+  await finish(memorySyncStore(), server);
+  const write = server.calls.find(call => call.resource === 'git/trees' && call.method === 'POST');
+  expect(write.body.base_tree).toBe(canonicalTree);
+  expect(write.body.base_tree).not.toBe(parent);
+});
+
 it('mirrors replacements, renames, additions and deletions across revisions', async () => {
   const server = createSyntheticGitHub(); const store = memorySyncStore();
   await finish(store, server);
