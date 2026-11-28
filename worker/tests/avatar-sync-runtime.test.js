@@ -116,7 +116,7 @@ it('preserves a prepared publication before primary ref update and repairs folde
 }, 20000);
 it('renames a collection, copies its subtree and resolves recognizable old avatar URLs', async () => {
   const server = createSyntheticGitHub({ target: baseline }), { mf, stub } = await runtime(server);
-  const result = await mf.dispatchFetch('https://worker.invalid/api/avatars/collections', { method: 'POST', body: JSON.stringify({ password: syncEnv.ADMIN_PASSWORD, action: 'rename', style: 'Style', from: 'Series', to: 'Renamed' }) });
+  const result = await mf.dispatchFetch('https://worker.invalid/api/save-staged-changes', { method: 'POST', body: JSON.stringify({ password: syncEnv.ADMIN_PASSWORD, renamedFiles: [{ oldPath: sourcePath, newPath: 'assets/profile_icons/Style/Renamed/Hero.webp' }] }) });
   expect(result.status).toBe(200); expect((await finish(stub)).status).toBe('completed');
   expect(server.targetFiles()[targetPath]).toBeUndefined(); expect(server.targetFiles()['assets/Style/Renamed/Hero.webp']).toBe('RIFF0000WEBPinitial');
   const original = 'https://raw.githubusercontent.com/Svein05/NuvioLatinoSetup/main/' + sourcePath;
