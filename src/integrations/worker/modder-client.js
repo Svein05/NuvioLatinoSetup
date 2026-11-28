@@ -62,7 +62,7 @@ export function createModderClient({ baseUrl = '', fetchImpl = globalThis.fetch 
 
       if (!res.ok || !data?.success) {
         throw new HttpError(data?.error || 'Error desconocido al guardar los cambios en GitHub.', {
-          status: res.status, outcome: res.status >= 500 ? 'unknown' : 'failed',
+          status: res.status, outcome: data?.outcome === 'failed' ? 'failed' : res.status >= 500 ? 'unknown' : 'failed',
         });
       }
 

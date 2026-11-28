@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { OBJECT_NAME } from '../src/avatar-sync/config.js';
-import { createSyntheticGitHub, sourcePath, targetPath, syncEnv } from './support/avatar-sync-github.js';
+import { createSyntheticGitHub, sourcePath, targetPath, syncEnv, publication } from './support/avatar-sync-github.js';
 
 const instances = [];
 const folders = [];
@@ -45,87 +45,96 @@ async function finish(stub) {
   throw new Error('Runtime mirror did not finish');
 }
 
-it('executes the real coordinator, SQL store, RPC and GitHub copy in workerd', async () => {
-  const server = createSyntheticGitHub({ target: { 'README.md': 'untouched' } });
-  const { stub } = await runtime(server);
-  await stub.enqueue();
-  expect((await finish(stub)).status).toBe('completed');
-  expect(server.targetFiles()[targetPath]).toBe('RIFF0000WEBPinitial');
-  expect(server.targetFiles()['README.md']).toBe('untouched');
-}, 20000);
 
-it('restores the staged SQL snapshot after a complete runtime restart', async () => {
-  const server = createSyntheticGitHub();
-  const folder = mkdtempSync(join(tmpdir(), 'nuvio-sync-')); folders.push(folder);
-  const initial = await runtime(server, { persist: folder });
-  await initial.stub.enqueue(); await initial.stub.drive(); await initial.stub.drive();
+const baseline = { [targetPath]: 'RIFF0000WEBPinitial', 'README.md': 'keep', 'assets/Extra/obsolete.webp': 'extra' };
+async function stage(stub, server, files = { [sourcePath]: 'updated' }) {
+  const operation = publication(server, files); await stub.prepare(operation); await stub.confirmed(operation.revision); return operation;
+}
+it('keeps idle cron recovery inert and syncs only registered changed paths', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), { stub } = await runtime(server);
+  await stub.enqueue(); expect((await finish(stub)).status).toBe('completed'); expect(server.calls).toHaveLength(0);
+  await stage(stub, server); expect((await finish(stub)).status).toBe('completed');
+  expect(server.targetFiles()).toMatchObject({ ...baseline, [targetPath]: 'updated' });
+  expect(server.calls.some(call => call.recursive)).toBe(false);
+}, 20000);
+it('restores persisted deltas after a full runtime restart without copying twice', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), folder = mkdtempSync(join(tmpdir(), 'nuvio-sync-')); folders.push(folder);
+  const initial = await runtime(server, { persist: folder }); await stage(initial.stub, server);
+  await initial.stub.drive(); await initial.stub.drive();
   expect((await initial.stub.snapshot()).phase).toBe('publish');
   await initial.mf.dispose(); instances.splice(instances.indexOf(initial.mf), 1);
-  const resumed = await runtime(server, { persist: folder });
-  expect((await finish(resumed.stub)).status).toBe('completed');
+  const resumed = await runtime(server, { persist: folder }); expect((await finish(resumed.stub)).status).toBe('completed');
   expect(server.calls.filter(call => call.resource === 'git/blobs' && call.method === 'POST')).toHaveLength(1);
 }, 20000);
-
-it('persists retry timing for rate limits and stops for invalid destination credentials', async () => {
-  const server = createSyntheticGitHub();
-  const { stub } = await runtime(server);
-  await stub.enqueue();
-  server.fault = call => call.kind === 'target' ? Response.json({}, { status: 429, headers: { 'retry-after': '120' } }) : null;
-  const before = Date.now(); const delayed = await stub.drive();
-  expect(delayed.status).toBe('pending');
-  expect(delayed.nextRetryAt).toBeGreaterThanOrEqual(before + 120000);
-  server.fault = call => call.kind === 'target' ? Response.json({}, { status: 401 }) : null;
-  expect((await stub.drive()).status).toBe('attention');
-  const calls = server.calls.length;
-  await stub.enqueue(); await stub.drive();
-  expect(server.calls.length).toBe(calls);
-  server.fault = null;
-  await stub.enqueue({ retry: true });
+it('verifies an uncertain destination write before attempting any duplicate commit', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), { stub } = await runtime(server); await stage(stub, server);
+  server.fault = call => { if (call.method !== 'PATCH') return; server.fault = null; server.targetHead = call.body.sha; throw new Error('response lost after update'); };
   expect((await finish(stub)).status).toBe('completed');
+  expect(server.calls.filter(call => call.method === 'PATCH')).toHaveLength(1);
 }, 20000);
-
-it('verifies a denied ref update, stops and recovers after an explicit retry', async () => {
-  const server = createSyntheticGitHub(); const { stub } = await runtime(server);
-  await stub.enqueue();
+it('halts external conflicts and protects extras during normal publishing', async () => {
+  const server = createSyntheticGitHub({ target: { ...baseline, [targetPath]: 'external change' } }), { stub } = await runtime(server);
+  await stage(stub, server); expect((await finish(stub)).status).toBe('attention');
+  expect(server.calls.every(call => call.method === 'GET')).toBe(true); expect(server.targetFiles()[targetPath]).toBe('external change');
+}, 20000);
+it('previews manual mirror read-only, requires unchanged heads and deletes extras only on apply', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), { stub } = await runtime(server);
+  const preview = await stub.previewMirror(); expect(preview.deleted).toContain('assets/Extra/obsolete.webp');
+  expect(server.calls.every(call => call.method === 'GET')).toBe(true);
+  await stub.applyMirror(preview.id); expect((await finish(stub)).status).toBe('completed');
+  expect(server.targetFiles()).toEqual({ [targetPath]: 'RIFF0000WEBPinitial', 'README.md': 'keep' });
+  expect(server.calls.filter(call => call.resource === 'git/blobs' && call.method === 'POST')).toHaveLength(0);
+  const next = await stub.previewMirror(); server.target({ ...server.targetFiles(), 'assets/new.webp': 'external' });
+  await expect(stub.applyMirror(next.id)).rejects.toThrow(/cambiaron/);
+}, 20000);
+it('rejects empty or truncated sources without changing the destination', async () => {
+  const server = createSyntheticGitHub({ source: {}, target: baseline }), { stub } = await runtime(server);
+  await expect(stub.previewMirror()).rejects.toThrow(); server.source({ [sourcePath]: 'x' }); server.truncated = true;
+  await expect(stub.previewMirror()).rejects.toThrow(); expect(server.calls.every(call => call.method === 'GET')).toBe(true);
+}, 20000);
+it('processes multiple publications in source order, including deletions and renames', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), { stub } = await runtime(server);
+  await stage(stub, server); await stage(stub, server, { 'assets/profile_icons/Style/Series/Renamed.webp': 'updated' });
+  expect((await finish(stub)).status).toBe('completed');
+  expect(server.targetFiles()[targetPath]).toBeUndefined(); expect(server.targetFiles()['assets/Style/Series/Renamed.webp']).toBe('updated');
+  expect((await stub.history())).toHaveLength(2);
+}, 20000);
+it('protects administrative Sync and does not scan on status or retry', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), { mf } = await runtime(server);
+  const call = (password, action, route) => mf.dispatchFetch('https://worker.invalid/api/avatars/' + route, { method: 'POST', body: JSON.stringify({ password, action }) });
+  expect((await call(syncEnv.MODDER_PASSWORD, 'preview', 'mirror')).status).toBe(403);
+  expect((await call(syncEnv.MODDER_PASSWORD, 'status', 'sync')).status).toBe(200);
+  expect((await call(syncEnv.ADMIN_PASSWORD, 'retry', 'sync')).status).toBe(200);
+  expect(server.calls).toHaveLength(0);
+}, 20000);
+it('preserves a prepared publication before primary ref update and repairs folder aliases only after confirmation', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), { stub } = await runtime(server);
+  const operation = publication(server, { [sourcePath]: 'updated' }); const landed = server.sourceHead; server.sourceHead = operation.parent;
+  operation.renames = [{ from: 'assets/profile_icons/Style/Old/', to: 'assets/profile_icons/Style/New/', prefix: true }];
+  await stub.prepare(operation); await stub.drive(); expect(await stub.aliases()).toEqual([]);
+  server.sourceHead = landed; expect((await finish(stub)).status).toBe('completed'); expect(await stub.aliases()).toHaveLength(1);
+}, 20000);
+it('renames a collection, copies its subtree and resolves recognizable old avatar URLs', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), { mf, stub } = await runtime(server);
+  const result = await mf.dispatchFetch('https://worker.invalid/api/avatars/collections', { method: 'POST', body: JSON.stringify({ password: syncEnv.ADMIN_PASSWORD, action: 'rename', style: 'Style', from: 'Series', to: 'Renamed' }) });
+  expect(result.status).toBe(200); expect((await finish(stub)).status).toBe('completed');
+  expect(server.targetFiles()[targetPath]).toBeUndefined(); expect(server.targetFiles()['assets/Style/Renamed/Hero.webp']).toBe('RIFF0000WEBPinitial');
+  const original = 'https://raw.githubusercontent.com/Svein05/NuvioLatinoSetup/main/' + sourcePath;
+  const external = 'https://example.invalid/avatar.webp';
+  const resolved = await mf.dispatchFetch('https://worker.invalid/api/avatars/resolve', { method: 'POST', body: JSON.stringify({ urls: [original, external] }) });
+  const data = await resolved.json(); expect(JSON.stringify(data)).toContain('/Style/Renamed/Hero.webp'); expect(JSON.stringify(data)).not.toContain('example.invalid');
+}, 20000);
+it('records an outbox job before the source write and refuses publication when persistence fails', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), { mf, stub } = await runtime(server);
+  let registered = false;
+  server.fault = async call => { if (call.kind === 'source' && call.method === 'PATCH') registered = Boolean(await stub.snapshot()); };
+  const response = await mf.dispatchFetch('https://worker.invalid/api/save-staged-changes', { method: 'POST', body: JSON.stringify({ password: syncEnv.ADMIN_PASSWORD, addedFiles: [{ path: 'assets/profile_icons/Style/New.webp', base64: btoa('RIFF0000WEBPnew') }] }) });
+  expect(response.status).toBe(200); expect(registered).toBe(true); expect((await finish(stub)).status).toBe('completed');
+}, 20000);
+it('halts a denied mirror ref and allows an explicit retry without a rescan', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), { stub } = await runtime(server);
+  const preview = await stub.previewMirror(); await stub.applyMirror(preview.id);
   server.fault = call => call.method === 'PATCH' ? Response.json({}, { status: 403 }) : null;
   expect((await finish(stub)).status).toBe('attention');
-  expect(server.calls.filter(call => call.method === 'PATCH')).toHaveLength(1);
-  server.fault = null; await stub.enqueue({ retry: true });
-  expect((await finish(stub)).status).toBe('completed');
-}, 20000);
-
-it('retains a notification arriving during I/O and refuses an in-flight reset', async () => {
-  const server = createSyntheticGitHub(); const { stub } = await runtime(server);
-  let release; let entered;
-  const started = new Promise(resolve => { entered = resolve; });
-  const hold = new Promise(resolve => { release = resolve; });
-  server.fault = async () => { server.fault = null; entered(); await hold; };
-  await stub.enqueue(); const work = stub.drive(); await started;
-  await stub.enqueue(); await stub.enqueue({ retry: true }); release(); await work;
-  expect((await stub.snapshot()).checkRequested).toBe(true);
-  expect((await finish(stub)).status).toBe('completed');
-}, 20000);
-
-it('keeps the disabled coordinator inert and does not expose configuration secrets', async () => {
-  const server = createSyntheticGitHub(); const { stub } = await runtime(server, { bindings: { AVATAR_SYNC_ENABLED: 'false' } });
-  expect((await stub.enqueue()).status).toBe('disabled');
-  expect((await stub.drive()).status).toBe('disabled');
-  expect(server.calls).toHaveLength(0);
-  expect(JSON.stringify(await stub.getStatus())).not.toContain(syncEnv.AVATAR_SYNC_TOKEN);
-}, 20000);
-
-it('serves authenticated status, protects admin retry and allows a real source update', async () => {
-  const server = createSyntheticGitHub(); const { mf, stub } = await runtime(server);
-  const call = (password, action = 'status') => mf.dispatchFetch('https://worker.invalid/api/avatars/sync', {
-    method: 'POST', body: JSON.stringify({ password, action }),
-  });
-  expect((await call('wrong')).status).toBe(401);
-  expect((await call(syncEnv.MODDER_PASSWORD, 'retry')).status).toBe(403);
-  expect((await call(syncEnv.ADMIN_PASSWORD, 'retry')).status).toBe(200);
-  await finish(stub);
-  server.source({ [sourcePath]: 'updated' }); await stub.enqueue(); await finish(stub);
-  const response = await (await call(syncEnv.MODDER_PASSWORD)).json();
-  expect(response.canRetry).toBe(false);
-  expect(response.sync.status).toBe('completed');
-  expect(server.targetFiles()[targetPath]).toBe('updated');
+  server.fault = null; await stub.enqueue({ retry: true }); expect((await finish(stub)).status).toBe('completed');
 }, 20000);

@@ -29,6 +29,7 @@ function entries(value, name) {
 
 /** Validate the entire batch before any GitHub call. Paths retain their original case. */
 export function validateAvatarBatch(payload) {
+  if (payload.expectedRevision !== undefined && !/^[a-f0-9]{40}$/.test(payload.expectedRevision)) throw new WorkerError('Revisión del catálogo inválida.');
   const addedFiles = entries(payload.addedFiles, 'addedFiles');
   const replacedFiles = entries(payload.replacedFiles, 'replacedFiles');
   const renamedFiles = entries(payload.renamedFiles, 'renamedFiles');
@@ -49,6 +50,6 @@ export function validateAvatarBatch(payload) {
   if (payload.customCommitMessage !== undefined && (typeof payload.customCommitMessage !== 'string' || payload.customCommitMessage.length > 500)) {
     throw new WorkerError('El mensaje de commit no es válido.');
   }
-  return { addedFiles, replacedFiles, renamedFiles, deletedFiles,
+  return { addedFiles, replacedFiles, renamedFiles, deletedFiles, expectedRevision: payload.expectedRevision,
     skipCi: payload.skipCi !== false, customCommitMessage: payload.customCommitMessage?.trim() || '' };
 }

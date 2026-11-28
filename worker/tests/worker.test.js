@@ -21,6 +21,18 @@ function github(failure) {
     }
     if (resource.endsWith('/git/ref/heads/test')) return Response.json({ object: { sha: 'parent' } });
     if (resource.endsWith('/git/commits/parent')) return Response.json({ tree: { sha: 'base-tree' } });
+    if (resource.includes('/git/trees/')) {
+      const existing = !options.body && failure?.existing;
+      return Response.json({ tree: resource.endsWith('/base-tree') ? [
+        { path: 'assets', sha: 'a'.repeat(40), type: 'tree' },
+      ] : resource.endsWith('/' + 'a'.repeat(40)) ? [
+        { path: 'profile_icons', sha: 'b'.repeat(40), type: 'tree' },
+      ] : resource.endsWith('/' + 'b'.repeat(40)) ? [
+        { path: 'Style', sha: 'c'.repeat(40), type: 'tree' },
+      ] : resource.endsWith('/' + 'c'.repeat(40)) ? [
+        { path: 'Title', sha: 'd'.repeat(40), type: 'tree' },
+      ] : existing ? [{ path: 'Avatar.webp', type: 'blob', mode: '100644', sha: 'e'.repeat(40) }] : [] });
+    }
     if (resource.includes('/contents/')) return Response.json({ sha: 'existing-blob' });
     if (resource.endsWith('/git/blobs')) return Response.json({ sha: 'new-blob' });
     if (resource.endsWith('/git/trees')) return Response.json({ sha: 'new-tree' });
@@ -87,7 +99,9 @@ it('publishes one tree and one non-forced reference update while preserving path
 });
 
 it('does not silently skip an unreadable rename or publish a partial batch', async () => {
-  const fetchImpl = github(resource => resource.includes('/contents/') ? Response.json({}, { status: 404 }) : null);
+  const failure = resource => resource.includes('/contents/') ? Response.json({}, { status: 404 }) : null;
+  failure.existing = true;
+  const fetchImpl = github(failure);
   const response = await createWorker({ fetchImpl }).fetch(request({ renamedFiles: [{ oldPath: path,
     newPath: 'assets/profile_icons/Style/Title/Renamed.webp' }] }), env);
   expect(response.status).toBe(502);
@@ -95,9 +109,11 @@ it('does not silently skip an unreadable rename or publish a partial batch', asy
 });
 
 it('reports unknown outcomes without retrying a reference update after network failure', async () => {
-  const fetchImpl = github(resource => {
+  const failure = resource => {
     if (resource.endsWith('/git/refs/heads/test')) throw new TypeError('synthetic network failure');
-  });
+  };
+  failure.existing = true;
+  const fetchImpl = github(failure);
   const response = await createWorker({ fetchImpl }).fetch(request({ deletedFiles: [path] }), env);
   expect(await response.json()).toMatchObject({ outcome: 'unknown' });
   expect(fetchImpl.mock.calls.filter(([, options]) => options.method === 'PATCH')).toHaveLength(1);

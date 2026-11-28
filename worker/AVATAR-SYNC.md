@@ -1,125 +1,82 @@
-# Copia de avatares a Avatar Hub
+# Sincronización de avatares
 
-Nuvio es el origen y Avatar Hub recibe una copia en segundo plano:
+NuvioSetup es la fuente principal. Avatar Hub recibe cambios en segundo plano.
 
-| Configuración | Origen | Destino |
+| | Origen | Destino |
 | --- | --- | --- |
-| Repositorio | `Svein05/NuvioLatinoSetup` | `holymolybaby/avatar-hub` |
-| Rama | `main` | `main` |
-| Carpeta | `assets/profile_icons/` | `assets/` |
+| Repositorio | Svein05/NuvioLatinoSetup | holymolybaby/avatar-hub |
+| Rama | main | main |
+| Carpeta | assets/profile_icons/ | assets/ |
 
-Por ejemplo, `assets/profile_icons/NetflixStyle/Serie/Personaje.webp` se copia a
-`assets/NetflixStyle/Serie/Personaje.webp`. Se incluyen WebP, PNG, JPEG y SVG
-existentes. No se modifican los requisitos de seguridad de las subidas del panel.
-No hay sincronización inversa.
+Las subcarpetas y los nombres se conservan. La web de testing también publica
+avatares en estos repositorios reales; su entorno no es una cuenta de prueba.
 
-## Activación separada del código
+## Publicaciones normales
 
-La configuración de este Worker tiene `AVATAR_SYNC_ENABLED` en `"true"` para la
-activación autorizada de esta copia. Cada despliegue debe conservar el secreto
-`AVATAR_SYNC_TOKEN`. Para instalarlo en otro entorno, desactivar primero esta
-opción y aislar los recursos: los repositorios de esta integración son reales.
-El origen de la copia es siempre `main`, aunque se use el panel de la web de testing.
+Ambos paneles usan el mismo Worker y contrato de publicación. Antes de actualizar
+la rama principal se registra una operación durable con las rutas afectadas y
+referencias Git inmutables. No se guardan imágenes base64 ni secretos en SQLite.
+Si no se puede registrar la operación, el lote no se publica.
 
-Con autorización para desplegar y efectuar la copia inicial:
+Una publicación confirmada conserva `{ success, commit, count }` y añade el
+estado pendiente de la copia. El borrador se descarta por el éxito del origen;
+un fallo del destino nunca exige volver a publicar ese lote.
 
-1. Configurar `AVATAR_SYNC_TOKEN` en los secretos del Worker. Necesita acceso a
-   `holymolybaby/avatar-hub` y permisos de contenido de lectura y escritura.
-   `GITHUB_TOKEN` sigue siendo la credencial independiente del repositorio origen.
-   Usar la entrada interactiva o el panel de Cloudflare; nunca poner el valor del
-   secreto en comandos, archivos del proyecto, respuestas o registros.
-2. Confirmar que la rama `main` del destino ya existe y permite los commits de esa
-   credencial. Verificar que no hay archivos distintos en las rutas que ocupará
-   la copia. Los conflictos se detienen sin sobrescribirlos.
-3. Confirmar `AVATAR_SYNC_ENABLED` en `"true"` en la configuración efectiva y desplegar
-   con `worker/wrangler.jsonc`. Wrangler crea el binding SQLite `AVATAR_SYNC`
-   mediante la migración `avatar-sync-v1`; no borrar ni renombrar esa migración
-   después de aplicarla. El entrypoint es `src/entry.js`.
-4. La comprobación programada inicia la copia dentro de cinco minutos. También se
-   puede iniciar con una sesión de administración mediante la acción `retry` del
-   endpoint descrito abajo. No se requiere publicar un avatar ficticio.
-5. Esperar el estado `completed` y comprobar la revisión, los archivos y el commit
-   enlazado en Avatar Hub. Una compilación local no verifica esta aceptación real.
+Solo se revisan las rutas afectadas. Los renombrados de colección copian su
+subárbol, sin recorrer el catálogo completo. Se comprueba el contenido anterior
+antes de reemplazar o eliminar; cambios externos incompatibles detienen la cola.
+Las actualizaciones de rama no usan force. Las respuestas inciertas se verifican
+antes de repetir una escritura. Los fallos temporales se reintentan desde 30
+segundos hasta una hora, respetando límites de GitHub.
 
-El secreto puede configurarse, desde una terminal interactiva, con el Wrangler
-local del proyecto. Este comando modifica la configuración desplegada y requiere
-autorización de despliegue:
+El cron de cinco minutos únicamente recupera operaciones pendientes. No busca
+cambios externos ni hace una copia inicial. El usuario prepara la base común.
+El cron semanal de pósters se conserva por separado.
 
-```powershell
-npx wrangler secret put AVATAR_SYNC_TOKEN --config worker/wrangler.jsonc
-```
+## Sync manual
 
-Para detener la sincronización, desplegar con `AVATAR_SYNC_ENABLED` en `"false"`.
-Los archivos y el historial de ambos repositorios se conservan. No se deben
-eliminar el Durable Object ni su binding para detenerla.
+Solo administración puede usar Sync. La comparación completa se inicia mediante
+`POST /api/avatars/mirror` con `action: "preview"`. Lee las carpetas de avatares,
+no los archivos ajenos a ellas, y presenta altas, reemplazos y eliminaciones.
+La comparación vence a los 15 minutos y no modifica ramas.
 
-## Publicación y recuperación
+Para aplicar se requiere `action: "apply"`, el identificador de esa comparación
+y `confirm: true`. Se comprueban de nuevo ambas revisiones. Si cambiaron, hay que
+comparar otra vez. La aplicación reemplaza solamente el árbol `assets/` del
+destino y verifica que su contenido coincida con el origen aprobado.
+**Se eliminan todos los sobrantes de esa carpeta**, incluidos archivos ajenos.
+El origen y los archivos del destino fuera de `assets/` se conservan.
 
-La publicación principal conserva `{ success, commit, count }`. Cuando la copia
-está habilitada, añade `sync: { status: "pending" }`. El panel descarta el borrador
-solo por el éxito principal y muestra el estado de la copia por separado; nunca
-vuelve a publicar el lote para corregir un fallo del destino.
+No hay sincronización inversa ni acciones destructivas al iniciar sesión,
+consultar estados, subir un icono o recibir el cron. Un espejo detenido antes de
+preparar un commit de destino puede descartarse al pedir una comparación nueva.
+Los resultados inciertos con commit preparado requieren verificar primero.
 
-Un Durable Object por pareja de repositorios prepara una revisión inmutable,
-transfiere hasta tres blobs por alarma y guarda el progreso en SQLite. No mantiene
-imágenes base64 en almacenamiento persistente. Antes de publicar comprueba si el
-origen o el destino cambiaron; si cambiaron, recalcula desde sus revisiones nuevas.
-Las actualizaciones de rama nunca usan `force`.
-Los lotes de transferencia se separan por al menos tres segundos para moderar
-las solicitudes de escritura durante la copia inicial.
+## Rutas y permisos
 
-Cada commit de copia incluye `.nuvio-avatar-sync.json` en la raíz del destino.
-Ese registro identifica el origen, su revisión y los hashes de los archivos
-administrados. Permite recuperar la propiedad de archivos incluso si se pierde
-el estado del coordinador. No editarlo ni eliminarlo manualmente.
+La autenticación conserva los roles actuales del panel. Las credenciales de
+GitHub solo existen como secretos del Worker: GITHUB_TOKEN para el origen y
+AVATAR_SYNC_TOKEN para el destino, con permiso de contenido correspondiente.
+Nunca se envían al navegador ni de un repositorio al otro.
 
-Solo se eliminan archivos registrados que hayan desaparecido del origen. Los
-archivos ajenos se conservan. Archivos idénticos encontrados durante la copia
-inicial se adoptan; archivos distintos y modificaciones manuales incompatibles
-en avatares administrados detienen la copia. Resolver el conflicto manualmente
-antes de reintentar: no existe una opción de sobrescritura forzada.
+- `/api/avatars/sync`: estado para colaboradores; reintento para administración.
+- `/api/avatars/admin`: revisiones, cola y actividad; no compara carpetas completas.
+- `/api/avatars/collections`: renombrado de colección, solo administración.
+- `/api/avatars/resolve`: resuelve rutas propias mediante renombrados registrados.
 
-Una alarma de recuperación se programa antes del trabajo externo. Los fallos
-temporales se reintentan desde 30 segundos, duplicando la espera hasta una hora;
-se respeta una espera mayor indicada por GitHub. Los errores de permisos,
-credenciales y conflictos pasan a `attention` y necesitan intervención. Si no
-se confirmó una actualización de rama, primero se lee el destino y se verifica
-el contenido, sin repetir a ciegas la escritura incierta.
+Las rutas de avatares reconocibles se reparan al entrar a Cuenta, si existe un
+registro explícito del cambio y el archivo nuevo existe. No se adivinan nombres,
+no se actualizan URLs externas ni se reemplaza una elección que ya cambió al
+leer el perfil. La aceptación en cuentas reales es independiente de los fixtures.
 
-El cron `*/5 * * * *` recupera notificaciones perdidas y detecta cambios hechos
-directamente en GitHub, incluso commits con `[skip ci]`. No reemplaza el cron
-semanal de pósters. Las revisiones sin cambios no generan nuevos commits.
+## Despliegue
 
-## Estado y reintento autenticados
+Conservar clase AvatarSyncCoordinator, namespace, binding y migración existentes.
+Un trabajo del motor anterior debe terminar antes del cambio; el coordinador
+nuevo bloquea su activación si encuentra una copia antigua pendiente. No se
+borran sus tablas ni se repite la base inicial. El manifiesto histórico de la
+raíz del destino queda fuera del espejo nuevo y no es un consumidor activo.
 
-`POST /api/avatars/sync`, cuerpo JSON de hasta 4 KiB:
-
-```json
-{ "password": "CONTRASEÑA_DE_COLABORADOR", "email": "", "action": "status" }
-```
-
-La autenticación es la misma del panel; este campo no contiene un token de
-GitHub. `action: "retry"` requiere el rol de administración, inicia la copia o
-reanuda el trabajo detenido. El destino y las rutas no son parámetros del cliente.
-
-Respuesta: `{ success: true, sync, canRetry }`. `sync.status` puede ser
-`disabled`, `pending`, `syncing`, `completed` o `attention`. Incluye un mensaje,
-`total` y `copied` para el lote actual, fechas en milisegundos, la última
-`sourceRevision` completada y su enlace `commit` en el destino cuando existen.
-El panel consulta cada 15 segundos mientras hay trabajo y permite actualizar
-manualmente; no comunica que ambas publicaciones terminaron por el mero éxito
-del repositorio principal.
-
-Los registros del Worker solo indican la fase, el número de fallos y si el error
-requiere atención. No contienen cabeceras de autorización, imágenes ni secretos.
-
-## Comprobación antes de integrar
-
-La cobertura de integración incluye copia inicial,
-adopción de archivos idénticos, conflictos, preservación de archivos ajenos,
-altas/reemplazos/renombrados/eliminaciones, ramas concurrentes, reinicio entre
-pasos y actualización de rama incierta. Comprobar también autenticación,
-desactivación, reintentos, cron independiente, confirmación principal y estados
-del panel. Las pruebas del coordinador usan SQLite y RPC en un runtime workerd
-local con GitHub completamente simulado; no escriben en repositorios reales.
-`npm run build:worker` valida el bundle y la configuración sin desplegarlos.
+Conservar todos los secretos, allowlists, KV, métricas y el cron de pósters.
+AVATAR_SYNC_ENABLED=false detiene la cola sin borrar archivos ni historial.
+La compilación local por sí sola no despliega el Worker.

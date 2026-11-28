@@ -61,6 +61,9 @@ async function updateFields(context, fields) {
   const existing = await readProfiles(context);
   const target = existing.find(profile => profile.profile_index === index);
   if (!target) throw new Error('El perfil de destino ya no existe.');
+  if (context.expectedAvatarUrl !== undefined && target.avatar_url !== context.expectedAvatarUrl) {
+    throw new Error('El avatar cambió en otro dispositivo; se conservó la elección más reciente.');
+  }
   // sync_push_profiles upserts only the supplied indexes; unrelated profiles remain untouched.
   const updated = [{ ...target, ...fields }];
   try { await pushProfiles(context, updated); }

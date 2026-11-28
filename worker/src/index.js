@@ -12,6 +12,10 @@ import { validateTorboxRoute } from './routes/debrid-validation.js';
 import { avatarSyncRoute } from './routes/avatar-sync.js';
 import { assertSyncSource, syncStub } from './avatar-sync/service.js';
 import { syncEnabled } from './avatar-sync/config.js';
+import { avatarAdminRoute } from './routes/avatar-admin.js';
+import { avatarMirrorRoute } from './routes/avatar-mirror.js';
+import { avatarCollectionsRoute } from './routes/avatar-collections.js';
+import { avatarPathsRoute } from './routes/avatar-paths.js';
 
 /** Dependency injection keeps all tests offline and independent of private credentials. */
 export function createWorker({ fetchImpl = fetch, now = Date.now } = {}) {
@@ -34,6 +38,10 @@ export function createWorker({ fetchImpl = fetch, now = Date.now } = {}) {
         if (request.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
         const { pathname } = new URL(request.url);
         if (pathname === '/api/avatars/sync') return await avatarSyncRoute(request, env);
+        if (pathname === '/api/avatars/admin') return await avatarAdminRoute(request, env, fetchImpl);
+        if (pathname === '/api/avatars/mirror') return await avatarMirrorRoute(request, env);
+        if (pathname === '/api/avatars/collections') return await avatarCollectionsRoute(request, env, fetchImpl);
+        if (pathname === '/api/avatars/resolve') return await avatarPathsRoute(request, env, fetchImpl);
         if (pathname === '/api/debrid/torbox/validate') return await validateTorboxRoute(request, fetchImpl);
         if (['/api/avatars/catalog', '/api/repository/stars'].includes(pathname)) {
           return await publicMetadataRoute(request, env, { kind: pathname.endsWith('catalog') ? 'catalog' : 'stars', fetchImpl, now, context });

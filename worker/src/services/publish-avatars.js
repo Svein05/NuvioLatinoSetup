@@ -1,10 +1,32 @@
 import { WorkerError } from '../middleware/http.js';
+import { createPathReader } from '../avatar-sync/path-tree.js';
 
 function blobEntry(path, sha) { return { path, mode: '100644', type: 'blob', sha }; }
 
 function requireSha(value) {
   if (typeof value !== 'string' || !value) throw new WorkerError('GitHub no confirmó el identificador del recurso.', 502);
   return value;
+}
+
+async function validateSourcePaths(batch, client, tree) {
+  const read = createPathReader(client, tree, true);
+  const exact = createPathReader(client, tree);
+  try {
+    for (const file of batch.addedFiles) {
+      if (await read(file.path)) throw new WorkerError(`Ya existe ${file.path}. Usa reemplazar.`, 409);
+    }
+    for (const file of batch.renamedFiles) {
+      const caseOnly = file.newPath.normalize('NFC').toLowerCase() === file.oldPath.normalize('NFC').toLowerCase();
+      if (file.newPath !== file.oldPath && await (caseOnly ? exact : read)(file.newPath)) throw new WorkerError('El nombre nuevo ya está ocupado.', 409);
+    }
+    for (const path of [...batch.replacedFiles.map(file => file.path), ...batch.deletedFiles, ...batch.renamedFiles.map(file => file.oldPath)]) {
+      const entry = await read(path);
+      if (!entry || entry.type !== 'blob' || entry.mode !== '100644') throw new WorkerError('Un icono cambió o ya no existe. Actualiza el catálogo.', 409);
+    }
+  } catch (error) {
+    if (error instanceof WorkerError) throw error;
+    throw new WorkerError(error.message || 'No se pudieron verificar las rutas del lote.', 409, 'failed');
+  }
 }
 
 async function uploadBlob(client, content) {
@@ -36,11 +58,15 @@ async function treeEntries(batch, client) {
 }
 
 /** Publish one non-forced reference update; failed/unknown writes never trigger a second attempt. */
-export async function publishAvatars(batch, client) {
+export async function publishAvatars(batch, client, lifecycle = {}) {
   const reference = await client.request(`git/ref/heads/${encodeURIComponent(client.branch)}`);
   const parent = requireSha(reference.object?.sha);
+  if (batch.expectedRevision && batch.expectedRevision !== parent) {
+    throw new WorkerError('El repositorio cambió desde que preparaste el lote. Actualiza y revisa los cambios antes de publicar.', 409, 'failed');
+  }
   const commit = await client.request(`git/commits/${parent}`);
   const baseTree = requireSha(commit.tree?.sha);
+  await validateSourcePaths(batch, client, baseTree);
   const entries = await treeEntries(batch, client);
   const tree = await client.request('git/trees', { method: 'POST', body: { base_tree: baseTree, tree: entries } });
   const message = batch.customCommitMessage || `feat(avatars): save modder changes (${entries.length} files staged)`;
@@ -48,9 +74,22 @@ export async function publishAvatars(batch, client) {
     message: message + (batch.skipCi ? ' [skip ci]' : ''), tree: requireSha(tree.sha), parents: [parent],
   } });
   const sha = requireSha(created.sha);
-  const updated = await client.request(`git/refs/heads/${encodeURIComponent(client.branch)}`, {
-    method: 'PATCH', body: { sha, force: false },
-  });
+  // Persist a small outbox record before the only externally visible source write.
+  await lifecycle.prepared?.({ revision: sha, parent, tree: baseTree, entries,
+    renames: batch.renamedFiles.map(file => ({ from: file.oldPath, to: file.newPath, prefix: false })) });
+  let updated;
+  try {
+    updated = await client.request(`git/refs/heads/${encodeURIComponent(client.branch)}`, {
+      method: 'PATCH', body: { sha, force: false },
+    });
+  } catch (error) {
+    if (error.outcome === 'failed') {
+      try { await lifecycle.rejected?.(sha); } catch { /* The durable verifier retains unknown operations. */ }
+    }
+    throw error;
+  }
   if (updated.object?.sha !== sha) throw new WorkerError('No se pudo confirmar la actualización de la rama.', 502, 'unknown');
+  try { await lifecycle.confirmed?.(sha); }
+  catch { console.warn('Avatar outbox confirmation deferred; the prepared operation remains recoverable.'); }
   return { success: true, commit: `https://github.com/${client.owner}/${client.repository}/commit/${sha}`, count: entries.length };
 }

@@ -60,7 +60,7 @@ export function createAccountController(deps = {}) {
   const activate = section => switchSection(section, { root, state,
     onSectionActivated: () => sections?.render(), updateUndoButton: updateUI,
   });
-  const profiles = createAccountProfiles({ root, state, client, config, resolveAvatarCdnUrl, activate, getSections });
+  const profiles = createAccountProfiles({ root, state, client, config, resolveAvatarCdnUrl, activate, getSections, repairAvatars: deps.repairAvatars });
   const actions = createAccountActions({ root, state, deps, notify, updateUI, getSections });
   const logout = () => {
     sections.cancel(); clearSession(state); showAccountSession(root, false);

@@ -1,7 +1,7 @@
 const LABELS = {
   pending: 'Sincronización pendiente con Avatar Hub',
   syncing: 'Sincronizando con Avatar Hub…',
-  completed: 'Avatares sincronizados con Avatar Hub',
+  completed: 'Sin pendientes de sincronización con Avatar Hub',
   attention: 'La sincronización requiere atención',
 };
 
