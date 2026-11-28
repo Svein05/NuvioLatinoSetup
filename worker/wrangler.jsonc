@@ -1,19 +1,25 @@
 {
   "name": "nuvio-proxy",
-  "main": "src/index.js",
+  "main": "src/entry.js",
   "compatibility_date": "2026-10-19",
   "preview_urls": false,
   "observability": { "logs": { "enabled": true } },
   "kv_namespaces": [{ "binding": "POSTER_FEED_KV", "id": "e7f5ba3ffa334e11b7cef0ab8e8dbbc1" }],
+  "durable_objects": {
+    "bindings": [{ "name": "AVATAR_SYNC", "class_name": "AvatarSyncCoordinator" }]
+  },
+  "migrations": [{ "tag": "avatar-sync-v1", "new_sqlite_classes": ["AvatarSyncCoordinator"] }],
   "vars": {
     "NUVIO_PUBLIC_ANON_KEY": "sb_publishable_1Clq8rlTVACkdcZuqr6_AD__xUUC_EN",
     "GITHUB_OWNER": "Svein05",
     "GITHUB_REPOSITORY": "NuvioLatinoSetup",
-    "GITHUB_BRANCH": "main"
+    "GITHUB_BRANCH": "main",
+    "AVATAR_SYNC_ENABLED": "true"
   },
   "triggers": {
     "crons": [
-      "0 12 * * 1"
+      "0 12 * * 1",
+      "*/5 * * * *"
     ]
   }
 }

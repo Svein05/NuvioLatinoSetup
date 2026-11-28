@@ -1,4 +1,13 @@
 <div id="modderPanelView" class="w-full space-y-6">
+      <section id="avatarSyncPanel" aria-label="Sincronización de avatares" class="hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-2">
+        <p id="avatarSyncLabel" role="status" class="text-xs font-semibold text-white/90"></p>
+        <p id="avatarSyncDetail" class="text-xs text-white/60 break-words"></p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnRefreshAvatarSync" type="button" class="lat-capsule-btn glass text-xs px-3 py-1.5 disabled:opacity-50">Actualizar estado</button>
+          <span id="avatarSyncRetry" class="hidden"><button id="btnRetryAvatarSync" type="button" class="lat-capsule-btn glass text-xs px-3 py-1.5 disabled:opacity-50">Reintentar sincronización</button></span>
+          <span id="avatarSyncCommitWrapper" class="hidden"><a id="avatarSyncCommit" target="_blank" rel="noopener noreferrer" class="lat-capsule-btn glass text-xs px-3 py-1.5">Ver copia en GitHub</a></span>
+        </div>
+      </section>
       
       <!-- Selector de Pestañas Principales + Botones de Acción Global (Deshacer / Guardar) -->
       <!-- En móvil (flex-col-reverse): los botones de acción quedan arriba de las pestañas; en PC (sm:flex-row): pestañas a la izquierda y botones a la derecha -->

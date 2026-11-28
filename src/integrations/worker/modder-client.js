@@ -21,6 +21,17 @@ export function createModderClient({ baseUrl = '', fetchImpl = globalThis.fetch 
   const root = cleanBaseUrl(baseUrl);
 
   return {
+    async avatarSync({ password, email = '', action = 'status' }) {
+      const res = await fetchImpl(`${root}/api/avatars/sync`, {
+        method: 'POST', signal: AbortSignal.timeout(15000),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password, email, action }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.success) throw new HttpError(data?.error || 'No se pudo consultar la sincronización.', { status: res.status });
+      return data;
+    },
+
     async verifyPassword(password, email = '') {
       const endpoint = `${root}/api/verify-auth`;
       const res = await fetchImpl(endpoint, {
