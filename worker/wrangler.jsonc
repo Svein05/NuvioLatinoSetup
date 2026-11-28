@@ -14,7 +14,7 @@
     "GITHUB_OWNER": "Svein05",
     "GITHUB_REPOSITORY": "NuvioLatinoSetup",
     "GITHUB_BRANCH": "main",
-    "AVATAR_SYNC_ENABLED": "false"
+    "AVATAR_SYNC_ENABLED": "true"
   },
   "triggers": {
     "crons": [

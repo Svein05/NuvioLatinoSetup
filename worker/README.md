@@ -48,7 +48,8 @@ El proxy no reenvía contraseñas de colaboradores ni cookies, ni sigue redirecc
 
 [Copia a Avatar Hub](AVATAR-SYNC.md) describe la sincronización opcional en segundo
 plano, su secreto independiente, la migración SQLite y la activación separada.
-La copia está deshabilitada por defecto; no se activa al subir código a GitHub.
+La configuración del Worker habilita la copia autorizada. Subir código a GitHub
+no despliega el Worker; deben conservarse su secreto y los bindings al desplegarlo.
 
 Los lotes admiten 1–100 operaciones y un cuerpo de 25 MiB. Las imágenes nuevas deben
 ser WebP, PNG o JPEG con cabecera coherente, hasta 8 MiB de base64 (aproximadamente

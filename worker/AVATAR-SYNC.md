@@ -15,10 +15,11 @@ No hay sincronización inversa.
 
 ## Activación separada del código
 
-La configuración del repositorio deja `AVATAR_SYNC_ENABLED` en `"false"` para que
-un despliegue de código no inicie una copia sin preparar las credenciales. No se
-debe activar este Worker en un entorno de pruebas que comparta los repositorios
-reales. El origen de la copia es siempre producción, no la rama de la interfaz.
+La configuración de este Worker tiene `AVATAR_SYNC_ENABLED` en `"true"` para la
+activación autorizada de esta copia. Cada despliegue debe conservar el secreto
+`AVATAR_SYNC_TOKEN`. Para instalarlo en otro entorno, desactivar primero esta
+opción y aislar los recursos: los repositorios de esta integración son reales.
+El origen de la copia es siempre `main`, aunque se use el panel de la web de testing.
 
 Con autorización para desplegar y efectuar la copia inicial:
 
@@ -30,7 +31,7 @@ Con autorización para desplegar y efectuar la copia inicial:
 2. Confirmar que la rama `main` del destino ya existe y permite los commits de esa
    credencial. Verificar que no hay archivos distintos en las rutas que ocupará
    la copia. Los conflictos se detienen sin sobrescribirlos.
-3. Cambiar `AVATAR_SYNC_ENABLED` a `"true"` en la configuración efectiva y desplegar
+3. Confirmar `AVATAR_SYNC_ENABLED` en `"true"` en la configuración efectiva y desplegar
    con `worker/wrangler.jsonc`. Wrangler crea el binding SQLite `AVATAR_SYNC`
    mediante la migración `avatar-sync-v1`; no borrar ni renombrar esa migración
    después de aplicarla. El entrypoint es `src/entry.js`.
@@ -114,10 +115,11 @@ requiere atención. No contienen cabeceras de autorización, imágenes ni secret
 
 ## Comprobación antes de integrar
 
-Al preparar un merge autorizado, añadir y ejecutar cobertura de copia inicial,
+La cobertura de integración incluye copia inicial,
 adopción de archivos idénticos, conflictos, preservación de archivos ajenos,
 altas/reemplazos/renombrados/eliminaciones, ramas concurrentes, reinicio entre
 pasos y actualización de rama incierta. Comprobar también autenticación,
 desactivación, reintentos, cron independiente, confirmación principal y estados
-del panel. Hasta entonces, aplicar revisión estática, lint, arquitectura y build.
+del panel. Las pruebas del coordinador usan SQLite y RPC en un runtime workerd
+local con GitHub completamente simulado; no escriben en repositorios reales.
 `npm run build:worker` valida el bundle y la configuración sin desplegarlos.
