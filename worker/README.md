@@ -11,6 +11,7 @@ incluirse en JavaScript del navegador, archivos del repositorio ni artefactos p�
 | `POST /api/debrid/torbox/validate` | Verifica una clave de TorBox desde los orígenes permitidos mediante un destino fijo; no devuelve datos privados de la cuenta ni almacena la respuesta en caché. |
 | `POST /api/verify-auth` | Recibe `{ password, email }`; devuelve `{ success, role }` para el acceso de colaboradores. |
 | `POST /api/save-staged-changes` | Publica un lote de avatares validado; devuelve `{ success, commit, count }` tras confirmar la actualización de la referencia Git. |
+| `POST /api/avatars/sync` | Consulta el estado de la copia a Avatar Hub; administración puede iniciar o reintentar la sincronización. |
 | `/https://host/path` | Proxy de compatibilidad limitado a hosts HTTPS permitidos. |
 | `GET /api/avatars/ranking?limit=8` | Devuelve `items`, `totalUsage` y el entorno; el límite 1–32 solo afecta al top visible. |
 | `GET /api/avatars/catalog` | Catálogo público con `registry`, revisión Git y hashes de los archivos; caché de cinco minutos. |
@@ -44,6 +45,10 @@ personal predeterminada.
 El proxy no reenvía contraseñas de colaboradores ni cookies, ni sigue redirecciones.
 
 ## Publicación de avatares
+
+[Copia a Avatar Hub](AVATAR-SYNC.md) describe la sincronización opcional en segundo
+plano, su secreto independiente, la migración SQLite y la activación separada.
+La copia está deshabilitada por defecto; no se activa al subir código a GitHub.
 
 Los lotes admiten 1–100 operaciones y un cuerpo de 25 MiB. Las imágenes nuevas deben
 ser WebP, PNG o JPEG con cabecera coherente, hasta 8 MiB de base64 (aproximadamente
@@ -85,7 +90,8 @@ rechazo definitivo permite reintentar explícitamente con el mismo ID. Discord u
 commits, altera cifras reales ni envía mensajes a Discord. El despliegue y las
 comprobaciones con proveedores y dispositivos reales son operaciones separadas.
 Inspecciona la revisión desplegada y su configuración; este README no acredita qué
-versión está activa. Wrangler no es una dependencia del proyecto.
+versión está activa. `npm run build:worker` comprueba el empaquetado con la versión
+local de Wrangler, sin publicar el Worker ni modificar recursos remotos.
 
 Antes de retirar las inyecciones antiguas de GitHub, sigue la guía de métricas.
 Eliminar un secreto de GitHub no revoca un token incluido en un build anterior:

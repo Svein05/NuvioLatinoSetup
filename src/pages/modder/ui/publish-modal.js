@@ -93,6 +93,7 @@ export function showPublishSuccess(commitUrl, count, onClose) {
     <div class="text-center space-y-4 py-2">
       <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto text-2xl shadow-lg shadow-emerald-500/10"><i class="fa-solid fa-circle-check"></i></div>
       <div class="space-y-1"><h4 class="text-base sm:text-lg font-bold text-white">¡Cambios Publicados con Éxito!</h4><p class="text-xs text-white/60">Se sincronizaron <strong>${count}</strong> archivo(s) en GitHub en 1 único commit atómico.</p></div>
+      <p id="publishMirrorNotice" role="status" class="hidden text-xs text-white/70 leading-relaxed"></p>
       ${commitUrl ? `<div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3 text-xs"><span class="text-white/60 font-mono text-[11px] truncate">${escapeHtml(safeImageUrl(commitUrl))}</span><a href="${escapeHtml(safeImageUrl(commitUrl))}" target="_blank" rel="noopener noreferrer" class="lat-capsule-btn glass text-xs py-1.5 px-3 flex items-center gap-1.5 text-amber-300 hover:text-white shrink-0"><span>Ver en GitHub</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></div>` : ''}
       <button id="btnFinishPublish" type="button" class="lat-capsule-btn solid text-xs py-2 px-6 font-semibold mx-auto flex items-center gap-2"><i class="fa-solid fa-check"></i><span>Entendido y Cerrar</span></button>
     </div>

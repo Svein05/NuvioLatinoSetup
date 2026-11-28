@@ -1,8 +1,9 @@
 import { publishModderChanges } from '../../workflows/publish-modder-changes.js';
 import { showModderToast } from './ui/modder-toast.js';
 import { updatePublishProgress, appendPublishLog, showPublishSuccess, showPublishError, resetPublishConsole } from './ui/publish-modal.js';
+import { bindAvatarSync } from './avatar-sync-controller.js';
 
-function createPublishAction({ controller, client, getAvatars, patchCatalog, close }) {
+function createPublishAction({ controller, client, getAvatars, patchCatalog, close, mirror }) {
   return async () => {
     if (controller.modderState.isPublishing || controller.modderState.publicationUncertain) return;
     controller.modderState.isPublishing = true;
@@ -24,6 +25,7 @@ function createPublishAction({ controller, client, getAvatars, patchCatalog, clo
       patchCatalog(result.operations);
       controller.clearStaged(); controller.updateToolbar(); controller.renderCatalog();
       showPublishSuccess(result.result?.commit, result.total, close);
+      mirror.published(result.result?.sync);
       showModderToast('✓ Cambios guardados correctamente.', 'success');
     } catch (error) {
       controller.modderState.publicationUncertain = error.outcome === 'unknown';
@@ -41,6 +43,9 @@ function createPublishAction({ controller, client, getAvatars, patchCatalog, clo
 }
 
 export function bindPublishModalEvents(controller, { client, getAvatars, patchCatalog, renderBreakdown }) {
+  const mirror = bindAvatarSync({ client, getCredentials: () => ({
+    password: controller.modderState.token, email: controller.modderState.email,
+  }) });
   const modal = document.getElementById('publishStagedModal');
   const close = () => { if (!controller.modderState.isPublishing) modal?.classList.add('hidden'); };
   document.getElementById('btnSaveAllChanges')?.addEventListener('click', () => {
@@ -58,5 +63,5 @@ export function bindPublishModalEvents(controller, { client, getAvatars, patchCa
     if (!controller.modderState.isPublishing) controller.undo();
   });
   document.getElementById('btnConfirmPublish')?.addEventListener('click',
-    createPublishAction({ controller, client, getAvatars, patchCatalog, close }));
+    createPublishAction({ controller, client, getAvatars, patchCatalog, close, mirror }));
 }

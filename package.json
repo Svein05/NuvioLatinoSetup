@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite --config config/vite.config.js --host 127.0.0.1",
     "build": "vite build --config config/vite.config.js",
+    "build:worker": "wrangler deploy --dry-run --config worker/wrangler.jsonc --outdir ../.local/worker-avatar-sync-build",
     "refresh:hero-strips": "node scripts/generate-hero-strips.js",
     "preview": "vite preview --config config/vite.config.js --host 127.0.0.1",
     "lint": "eslint --config config/eslint.config.js src scripts tests config worker/src worker/tests",
@@ -16,7 +17,7 @@
     "test:watch": "vitest --config config/vitest.config.js",
     "test:e2e": "playwright test --config config/playwright.config.js",
     "test:e2e:dev": "playwright test --config config/playwright.dev.config.js",
-    "check": "npm run lint && npm run check:architecture && npm test && npm run build"
+    "check": "npm run lint && npm run check:architecture && npm test && npm run build && npm run build:worker"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -31,7 +32,8 @@
     "sharp": "^0.35.5",
     "tailwindcss": "^3.4.19",
     "vite": "^8.3.4",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.11",
+    "wrangler": "4.169.0"
   },
   "dependencies": {
     "@jsquash/webp": "1.5.0"
