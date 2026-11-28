@@ -99,7 +99,7 @@ it('publishes one tree and one non-forced reference update while preserving path
 });
 
 it('does not silently skip an unreadable rename or publish a partial batch', async () => {
-  const failure = resource => resource.includes('/contents/') ? Response.json({}, { status: 404 }) : null;
+  const failure = resource => resource.endsWith('/' + 'd'.repeat(40)) ? Response.json({}, { status: 404 }) : null;
   failure.existing = true;
   const fetchImpl = github(failure);
   const response = await createWorker({ fetchImpl }).fetch(request({ renamedFiles: [{ oldPath: path,

@@ -4,6 +4,7 @@ import { SOURCE, TARGET } from '../avatar-sync/config.js';
 import { syncGitHub, readHead } from '../avatar-sync/github.js';
 import { syncStub } from '../avatar-sync/service.js';
 import { avatarActivity } from '../avatar-sync/activity.js';
+import { publicMetadataRoute } from './public-metadata.js';
 
 async function repositoryInfo(repository, token, fetchImpl) {
   try {
@@ -23,6 +24,13 @@ export async function avatarAdminRoute(request, env, fetchImpl) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new WorkerError('Cuerpo inválido.');
   const role = sharedAccess(payload.password, payload.email, env);
   if (!role) throw new WorkerError('Credenciales de colaborador no válidas.', 401);
+  if (payload.action === 'catalog') {
+    const response = await publicMetadataRoute(new Request(request.url), env, {
+      kind: 'catalog', fetchImpl, now: Date.now, force: true,
+    });
+    response.headers.set('Cache-Control', 'private, no-store');
+    return response;
+  }
   const queue = syncStub(env);
   if (payload.action === 'history') return json({ success: true, items: await avatarActivity(queue, env, fetchImpl) });
   if (payload.action && payload.action !== 'overview') throw new WorkerError('Acción inválida.');

@@ -30,10 +30,13 @@ async function plan(job, clients, store) {
   const target = await targetSnapshot(clients.target);
   const before = createPathReader(clients.source, job.tree);
   const edits = [];
+  const copied = new Set(job.copied || []);
+  const wantedBlobs = new Set(job.entries.filter(entry => entry.type === 'blob' && entry.sha).map(entry => entry.sha));
   for (const entry of job.entries) {
     const path = TARGET.prefix + entry.path.slice(SOURCE.prefix.length);
     const original = await before(entry.path);
     const current = await target.read(path);
+    if (current?.type === 'blob' && wantedBlobs.has(current.sha)) copied.add(current.sha);
     if (current && (current.type !== entry.type || current.mode !== entry.mode
       || (current.sha !== entry.sha && current.sha !== original?.sha))) {
       throw new SyncError(`Conflicto externo en ${path}. Se conservó el destino.`, { permanent: true });
@@ -43,7 +46,7 @@ async function plan(job, clients, store) {
   }
   store.update(job.revision, { status: 'copying', phase: edits.length ? 'copy' : 'verify', parent: target.head, baseTree: target.tree,
     edits,
-    copied: job.copied || [], refRejection: null, candidate: null });
+    copied: [...copied], refRejection: null, candidate: null });
 }
 
 async function publish(job, clients, store) {

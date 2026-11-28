@@ -60,8 +60,8 @@ AVATAR_SYNC_TOKEN para el destino, con permiso de contenido correspondiente.
 Nunca se envían al navegador ni de un repositorio al otro.
 
 - `/api/avatars/sync`: estado para colaboradores; reintento para administración.
-- `/api/avatars/admin`: revisiones, cola y actividad; no compara carpetas completas.
-- `/api/avatars/collections`: renombrado de colección, solo administración.
+- `/api/avatars/admin`: revisiones, cola, actividad y refresco autenticado del catálogo de origen; no compara ambos repositorios.
+- `/api/avatars/collections`: endpoint anterior bloqueado; las colecciones se editan mediante el lote revisado.
 - `/api/avatars/resolve`: resuelve rutas propias mediante renombrados registrados.
 
 Las rutas de avatares reconocibles se reparan al entrar a Cuenta, si existe un
@@ -80,3 +80,18 @@ raíz del destino queda fuera del espejo nuevo y no es un consumidor activo.
 Conservar todos los secretos, allowlists, KV, métricas y el cron de pósters.
 AVATAR_SYNC_ENABLED=false detiene la cola sin borrar archivos ni historial.
 La compilación local por sí sola no despliega el Worker.
+
+Las ediciones de colección del portal se expanden en operaciones de archivos dentro
+del lote. No se ejecutan al guardar el formulario. Los nombres de destino se revisan
+y todos los cambios se guardan en un único commit. El endpoint inmediato anterior
+rechaza clientes antiguos para evitar escrituras accidentales. Los renombrados usan
+los hashes de la revisión validada, sin volver a leer cada archivo desde una rama
+que puede cambiar. El destino reutiliza blobs existentes al mover las imágenes.
+
+El estado y reintento admiten una revisión de publicación concreta en el campo
+revision. La consulta no confunde un lote con trabajos posteriores y no lee
+GitHub ni compara catálogos: consulta la operación durable. El reintento requiere
+administración y solo actúa sobre esa revisión si es la primera bloqueada.
+La UI puede seguir ambos commits en la misma pantalla y cerrar el seguimiento
+sin cancelar la copia. Un origen confirmado nunca se publica de nuevo para
+recuperar el destino.
