@@ -25,6 +25,8 @@ incluirse en JavaScript del navegador, archivos del repositorio ni artefactos p�
 [Métricas](METRICS.md) detalla respuestas, deduplicación, base condicional de 55
 setups, aislamiento de entornos y orden de migración. [Fondo semanal](POSTER-FEED.md)
 detalla KV, programación, caché e inicialización.
+[Identidades de avatares](AVATAR-IDENTITIES.md) describe el registro permanente,
+la conservación de usos tras renombrados y su migración y activación separadas.
 
 ## Configuración privada
 

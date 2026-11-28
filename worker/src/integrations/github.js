@@ -1,4 +1,4 @@
-import { WorkerError } from '../middleware/http.js';
+import { WorkerError, readBodyBytes } from '../middleware/http.js';
 
 /** No automatic retries: a failed write response can have an unknown remote outcome. */
 export function createGitHubClient(env, fetchImpl) {
@@ -18,7 +18,7 @@ export function createGitHubClient(env, fetchImpl) {
     } catch { throw new WorkerError('No se pudo confirmar la respuesta de GitHub.', 502, method === 'GET' ? 'failed' : 'unknown'); }
     if (!response.ok) throw new WorkerError(`GitHub rechazó la operación (HTTP ${response.status}).`, 502,
       method !== 'GET' && response.status >= 500 ? 'unknown' : 'failed');
-    try { return await response.json(); }
+    try { return JSON.parse(new TextDecoder().decode(await readBodyBytes(response, 12 * 1024 * 1024))); }
     catch { throw new WorkerError('GitHub devolvió una respuesta inválida.', 502, method === 'GET' ? 'failed' : 'unknown'); }
   }
   return { request, owner, repository, branch };

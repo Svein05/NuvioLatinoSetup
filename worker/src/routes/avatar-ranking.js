@@ -3,12 +3,15 @@ import { authenticatedNuvioUser } from '../middleware/nuvio-user.js';
 import { avatarRedis } from '../integrations/avatar-redis.js';
 import { avatarRankingKey, avatarVoteCommand, rankedAvatars } from '../services/avatar-ranking.js';
 import { metricsEnvironment } from '../middleware/production-metrics.js';
+import { stableIdentitiesEnabled } from '../avatar-identities/source.js';
+import { identityRankingRoute } from '../avatar-identities/ranking.js';
 
 export async function avatarRankingRoute(request, env, fetchImpl) {
   const url = new URL(request.url);
   const reading = url.pathname === '/api/avatars/ranking';
   if (request.method !== (reading ? 'GET' : 'POST')) return json({ error: 'Método no permitido.' }, 405);
   const environment = metricsEnvironment(request, !reading);
+  if (stableIdentitiesEnabled(env)) return identityRankingRoute(request, env, fetchImpl, environment);
   if (reading) {
     const limit = Number(url.searchParams.get('limit') ?? 8);
     if (!Number.isInteger(limit) || limit < 1 || limit > 32) throw new WorkerError('Límite de ranking inválido.');

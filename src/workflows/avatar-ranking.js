@@ -15,11 +15,11 @@ async function readTop({ client, store, reportWarning }, limit, options) {
 }
 
 async function recordUsage({ client, store, reportWarning }, key, options) {
-  if (store.hasVoted(key)) return { status: 'duplicate' };
+  // The server deduplicates stable identities; a filename can now be reused by a different avatar.
   if (!options.accessToken) return { status: 'unavailable' };
   try {
     const result = await client.record(key, options);
-    store.confirm(key);
+    store.confirm();
     return result;
   } catch (error) {
     reportWarning('No se pudo confirmar el registro de uso del avatar.');
