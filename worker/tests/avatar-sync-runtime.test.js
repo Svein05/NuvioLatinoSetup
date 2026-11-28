@@ -138,3 +138,14 @@ it('halts a denied mirror ref and allows an explicit retry without a rescan', as
   expect((await finish(stub)).status).toBe('attention');
   server.fault = null; await stub.enqueue({ retry: true }); expect((await finish(stub)).status).toBe('completed');
 }, 20000);
+it('reports each publication independently when newer jobs arrive and never retries an unrelated job', async () => {
+  const server = createSyntheticGitHub({ target: baseline }), { stub } = await runtime(server);
+  const first = await stage(stub, server); expect((await stub.getPublicationStatus(first.revision)).status).toBe('pending');
+  expect((await finish(stub)).status).toBe('completed');
+  const second = await stage(stub, server, { [sourcePath]: 'second' });
+  expect((await stub.getPublicationStatus(first.revision)).status).toBe('completed');
+  expect((await stub.getPublicationStatus(second.revision)).status).not.toBe('completed');
+  expect((await stub.getPublicationStatus('f'.repeat(40))).status).toBe('unavailable');
+  await stub.retryPublication(first.revision); expect((await stub.getPublicationStatus(second.revision)).status).not.toBe('completed');
+  expect((await finish(stub)).status).toBe('completed');
+}, 20000);

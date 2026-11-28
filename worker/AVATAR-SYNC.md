@@ -87,3 +87,11 @@ y todos los cambios se guardan en un único commit. El endpoint inmediato anteri
 rechaza clientes antiguos para evitar escrituras accidentales. Los renombrados usan
 los hashes de la revisión validada, sin volver a leer cada archivo desde una rama
 que puede cambiar. El destino reutiliza blobs existentes al mover las imágenes.
+
+El estado y reintento admiten una revisión de publicación concreta en el campo
+revision. La consulta no confunde un lote con trabajos posteriores y no lee
+GitHub ni compara catálogos: consulta la operación durable. El reintento requiere
+administración y solo actúa sobre esa revisión si es la primera bloqueada.
+La UI puede seguir ambos commits en la misma pantalla y cerrar el seguimiento
+sin cancelar la copia. Un origen confirmado nunca se publica de nuevo para
+recuperar el destino.
