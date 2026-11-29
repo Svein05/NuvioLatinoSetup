@@ -17,7 +17,7 @@ function fixture() {
     instances: ['https://metadata.example'],
     provisionMetadata: vi.fn(async () => ({ manifestUrl: 'https://metadata.example/synthetic/manifest.json' })),
     inspectManifest: vi.fn(async () => ({ manifest: { id: 'aiometadata', catalogs: [{ id: 'tmdb.trending', type: 'series' }, { id: 'tmdb.trending', type: 'movie' }] } })),
-    readAddons: vi.fn(async () => structuredClone(saved || [original])),
+    readAddons: vi.fn(async () => structuredClone(saved || state.stremio.originalAddons)),
     writeAddons: vi.fn(async (_session, addons) => { saved = structuredClone(addons); }),
     recordCompletion: vi.fn(async () => {}),
   };
@@ -88,4 +88,64 @@ it('blocks demos and oversized generated descriptors before touching Stremio', a
   services.inspectManifest.mockResolvedValue({ manifest: { id: 'aiometadata', catalogs: [{ id: 'tmdb.trending', type: 'movie' }, { id: 'tmdb.trending', type: 'series' }], description: 'x'.repeat(9000) } });
   await expect(configureStremio(state, services)).rejects.toThrow('8 KiB');
   expect(services.writeAddons).not.toHaveBeenCalled();
+});
+
+it.each(['movie', 'series'])('accepts AIOMetadata displayType suffixes for %s without rewriting their routing IDs', async type => {
+  const { state, services } = fixture();
+  state.rawMetadataTemplate.config.catalogs.forEach(catalog => { catalog.displayType = catalog.type; });
+  const catalogs = [{ id: 'tmdb.trending_' + type, type },
+    { id: 'tmdb.trending', type: type === 'movie' ? 'series' : 'movie' }];
+  services.inspectManifest.mockResolvedValue({ manifest: { id: 'aiometadata', catalogs } });
+  await configureStremio(state, services);
+  expect(services.writeAddons.mock.calls[0][1][0].manifest.catalogs).toEqual(catalogs);
+  expect(state.stremio.completed).toBe(true);
+});
+
+it('matches a custom display type to its manifest type while retaining the configured media type suffix', async () => {
+  const { state, services } = fixture();
+  state.rawMetadataTemplate.config.catalogs[0].displayType = 'Cine';
+  services.inspectManifest.mockResolvedValue({ manifest: { id: 'aiometadata', catalogs: [
+    { id: 'tmdb.trending_movie', type: 'Cine' }, { id: 'tmdb.trending', type: 'series' },
+  ] } });
+  await configureStremio(state, services);
+  expect(services.writeAddons).toHaveBeenCalledOnce();
+});
+
+it.each([
+  [{ id: 'tmdb.trending_movie', type: 'series' }, { id: 'tmdb.trending', type: 'series' }],
+  [{ id: 'tmdb.trending_unexpected', type: 'movie' }, { id: 'tmdb.trending', type: 'series' }],
+  [{ id: 'different', type: 'movie' }, { id: 'tmdb.trending', type: 'series' }],
+].map(catalogs => ({ catalogs })))('refuses genuinely missing or incompatible rows without touching the account: %j', async ({ catalogs }) => {
+  const { state, services } = fixture();
+  state.rawMetadataTemplate.config.catalogs[0].displayType = 'movie';
+  services.inspectManifest.mockResolvedValue({ manifest: { id: 'aiometadata', catalogs } });
+  await expect(configureStremio(state, services)).rejects.toThrow('Mi cine (Películas)');
+  expect(services.writeAddons).not.toHaveBeenCalled();
+  expect(services.recordCompletion).not.toHaveBeenCalled();
+});
+
+it('does not accept type-suffixed IDs when displayType was not configured', async () => {
+  const { state, services } = fixture();
+  services.inspectManifest.mockResolvedValue({ manifest: { id: 'aiometadata', catalogs: [
+    { id: 'tmdb.trending_movie', type: 'movie' }, { id: 'tmdb.trending_series', type: 'series' },
+  ] } });
+  await expect(configureStremio(state, services)).rejects.toThrow('no incluyó');
+  expect(services.writeAddons).not.toHaveBeenCalled();
+});
+
+it('enables explicitly selected rows without mutating the original disabled template', () => {
+  const { state } = fixture(); state.rawMetadataTemplate.config.catalogs[0].enabled = false;
+  expect(prepareStremioMetadata(state).config.catalogs.every(catalog => catalog.enabled && catalog.showInHome)).toBe(true);
+  expect(state.rawMetadataTemplate.config.catalogs[0].enabled).toBe(false);
+});
+
+it('keeps movie, channel and other catalogs from external addons separate from AIOMetadata verification', async () => {
+  const { state, services } = fixture();
+  const external = ['movie', 'channel', 'other'].map(type => ({ transportUrl: `https://${type}.example/manifest.json`,
+    manifest: { id: type, name: type, catalogs: [{ id: 'external-' + type, type }] }, flags: { protected: false } }));
+  state.stremio.originalAddons.push(...external);
+  state.profileAddons = external.map(addon => ({ manifest_url: addon.transportUrl, name: addon.manifest.name }));
+  await configureStremio(state, services);
+  expect(services.inspectManifest).toHaveBeenCalledOnce();
+  for (const addon of external) expect(services.writeAddons.mock.calls[0][1]).toContainEqual(addon);
 });

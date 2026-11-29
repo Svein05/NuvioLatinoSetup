@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { isolateExternalServices } from './support/offline-services.js';
 
-async function enterCatalogs(page) {
+async function enterCatalogs(page, password = 'synthetic-password') {
   await isolateExternalServices(page);
   await page.route('https://api.strem.io/api/login', route => route.fulfill({ json: { result: { authKey: 'synthetic-only' } } }));
   await page.route('https://api.strem.io/api/addonCollectionGet', route => route.fulfill({ json: { result: { addons: [
@@ -14,7 +14,7 @@ async function enterCatalogs(page) {
   await expect(page.locator('#wizardStepToolbar')).toBeHidden();
   await page.locator('[data-setup-platform="stremio"]').click();
   await page.locator('#stremioSetupEmail').fill('synthetic@example.com');
-  await page.locator('#stremioSetupPassword').fill('synthetic-password');
+  await page.locator('#stremioSetupPassword').fill(password);
   await page.locator('#stremioSetupLogin [type=submit]').click();
   await expect(page.locator('#connectionsStep')).toBeVisible();
   await page.locator('#btnNext').click();
@@ -60,6 +60,46 @@ test(`Stremio catalogs are collapsible, reorderable and add-only at ${width}px`,
   expect(errors).toEqual([]);
 });
 }
+
+async function enterFinish(page, password) {
+  await enterCatalogs(page, password);
+  await page.route('https://api.themoviedb.org/3/authentication?**', route => route.fulfill({ json: { success: true } }));
+  await page.route('https://api.mdblist.com/user?**', route => route.fulfill({ json: { user_id: 1, username: 'synthetic' } }));
+  await page.locator('#btnNext').click();
+  await page.locator('#keyTmdb').fill('0123456789abcdef0123456789abcdef');
+  await page.locator('#keyMdblist').fill('synthetic-mdblist-key');
+  await page.locator('#btnValidateApiKeys').click();
+  await expect(page.locator('#btnNext')).toBeEnabled();
+  for (let index = 0; index < 3; index++) await page.locator('#btnNext').click();
+  await expect(page.locator('#stremioFinishStep')).toBeVisible();
+}
+
+test('Stremio final execution follows trimmed password validity, generation and clearing', async ({ page }) => {
+  const writes = [];
+  page.on('request', request => { if (/config\/save|addonCollectionSet/.test(request.url())) writes.push(request.url()); });
+  await enterFinish(page);
+  const password = page.locator('#stremioAddonPassword'), execute = page.locator('[data-stremio-execute]');
+  await expect(execute).toBeDisabled();
+  for (const value of ['     ', '12345', ' 12345 ']) {
+    await password.fill(value); await expect(execute).toBeDisabled();
+    await execute.evaluate(button => button.click());
+  }
+  await password.fill('123456'); await expect(execute).toBeEnabled();
+  await password.fill(''); await expect(execute).toBeDisabled();
+  await page.locator('[data-stremio-generate]').click();
+  await expect(password).toHaveValue(/^Latino-/); await expect(execute).toBeEnabled();
+  await password.fill('short'); await expect(execute).toBeDisabled();
+  await password.evaluate(input => { input.value = 'changed-password'; input.dispatchEvent(new Event('change', { bubbles: true })); });
+  await expect(execute).toBeEnabled();
+  expect(writes).toEqual([]);
+});
+
+test('a valid final password never unlocks a demonstration Stremio account', async ({ page }) => {
+  await enterFinish(page, 'NUVIO-DEMO-OK');
+  await page.locator('[data-stremio-generate]').click();
+  await expect(page.locator('[data-stremio-execute]')).toBeDisabled();
+  await expect(page.locator('[data-stremio-final-status]')).toContainText('Demostración');
+});
 
 test('switching platforms preserves Nuvio isolation and demos never install', async ({ page }) => {
   await isolateExternalServices(page);
