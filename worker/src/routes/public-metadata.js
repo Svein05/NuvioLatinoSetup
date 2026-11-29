@@ -15,7 +15,7 @@ export async function invalidatePublicCatalog(env) {
   }
 }
 
-export async function publicMetadataRoute(request, env, { kind, fetchImpl, now, context }) {
+export async function publicMetadataRoute(request, env, { kind, fetchImpl, now, context, force = false }) {
   if (request.method !== 'GET') return json({ error: 'Método no permitido.' }, 405);
   const kv = env.POSTER_FEED_KV;
   if (!kv) throw new WorkerError('Caché pública no configurada.', 503);
@@ -47,7 +47,7 @@ export async function publicMetadataRoute(request, env, { kind, fetchImpl, now, 
     return pending.get(kind);
   };
   let data = valid ? previous : null;
-  let stale = age < 0 || age >= ttl;
+  let stale = force || age < 0 || age >= ttl;
   if (stale && data?.retryAfter > now()) {
     // Bound upstream retries while serving the previous confirmed public snapshot.
   } else if (stale && data && context?.waitUntil) {

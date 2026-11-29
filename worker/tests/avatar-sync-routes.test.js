@@ -70,3 +70,14 @@ it('blocks a source configuration that would mix preview and production reposito
   const response = await createWorker().fetch(request({ action: 'retry' }), { ...syncEnv, GITHUB_BRANCH: 'develop' });
   expect(response.status).toBe(503);
 });
+it('scopes status and admin retry to the requested publication revision', async () => {
+  const stub = { getPublicationStatus: vi.fn().mockResolvedValue({ revision: sha, status: 'attention', retryable: true }), retryPublication: vi.fn().mockResolvedValue({ revision: sha, status: 'pending', retryable: false }) };
+  const env = { ...syncEnv, AVATAR_SYNC: { getByName: () => stub } };
+  const worker = createWorker();
+  expect((await worker.fetch(request({ action: 'status', revision: sha }), env)).status).toBe(200);
+  expect(stub.getPublicationStatus).toHaveBeenCalledWith(sha);
+  const denied = await worker.fetch(request({ action: 'retry', revision: sha, password: syncEnv.MODDER_PASSWORD }), env);
+  expect(denied.status).toBe(403); expect(stub.retryPublication).not.toHaveBeenCalled();
+  expect((await worker.fetch(request({ action: 'retry', revision: sha }), env)).status).toBe(200); expect(stub.retryPublication).toHaveBeenCalledWith(sha);
+  expect((await worker.fetch(request({ action: 'status', revision: [sha] }), env)).status).toBe(400);
+});

@@ -27,6 +27,7 @@ async function validateSourcePaths(batch, client, tree) {
     if (error instanceof WorkerError) throw error;
     throw new WorkerError(error.message || 'No se pudieron verificar las rutas del lote.', 409, 'failed');
   }
+  return read;
 }
 
 async function uploadBlob(client, content) {
@@ -34,12 +35,11 @@ async function uploadBlob(client, content) {
   return requireSha(blob.sha);
 }
 
-async function renamedEntries(client, file) {
+async function renamedEntries(client, file, read) {
   let sha;
   if (file.newBase64) sha = await uploadBlob(client, file.newBase64);
   else {
-    const path = file.oldPath.split('/').map(encodeURIComponent).join('/');
-    const data = await client.request(`contents/${path}?ref=${encodeURIComponent(client.branch)}`);
+    const data = await read(file.oldPath);
     sha = requireSha(data.sha);
   }
   const entries = [blobEntry(file.newPath, sha)];
@@ -47,12 +47,12 @@ async function renamedEntries(client, file) {
   return entries;
 }
 
-async function treeEntries(batch, client) {
+async function treeEntries(batch, client, read) {
   const entries = [];
   for (const file of [...batch.addedFiles, ...batch.replacedFiles]) {
     entries.push(blobEntry(file.path, await uploadBlob(client, file.base64)));
   }
-  for (const file of batch.renamedFiles) entries.push(...await renamedEntries(client, file));
+  for (const file of batch.renamedFiles) entries.push(...await renamedEntries(client, file, read));
   entries.push(...batch.deletedFiles.map(path => blobEntry(path, null)));
   return entries;
 }
@@ -66,8 +66,8 @@ export async function publishAvatars(batch, client, lifecycle = {}) {
   }
   const commit = await client.request(`git/commits/${parent}`);
   const baseTree = requireSha(commit.tree?.sha);
-  await validateSourcePaths(batch, client, baseTree);
-  const entries = await treeEntries(batch, client);
+  const read = await validateSourcePaths(batch, client, baseTree);
+  const entries = await treeEntries(batch, client, read);
   const tree = await client.request('git/trees', { method: 'POST', body: { base_tree: baseTree, tree: entries } });
   const message = batch.customCommitMessage || `feat(avatars): save modder changes (${entries.length} files staged)`;
   const created = await client.request('git/commits', { method: 'POST', body: {

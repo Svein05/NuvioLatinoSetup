@@ -3,6 +3,7 @@ import { createOutboxStore } from './outbox-store.js';
 import { runDeltaStep } from './delta-engine.js';
 import { SyncError, syncEnabled } from './config.js';
 import { createMirrorPreview, queueMirror, runMirrorStep } from './manual-mirror.js';
+import { publicationStatus } from './publication-status.js';
 
 /** Same exported class/namespace identity; completed legacy snapshots are not replayed. */
 export class AvatarSyncCoordinator extends DurableObject {
@@ -32,6 +33,11 @@ export class AvatarSyncCoordinator extends DurableObject {
   }
 
   history() { return this.store.history(); }
+  getPublicationStatus(revision) { return publicationStatus(this.store, revision); }
+  async retryPublication(revision) {
+    if (this.getPublicationStatus(revision).retryable) await this.enqueue({ retry: true });
+    return this.getPublicationStatus(revision);
+  }
 
   async prepare(operation) {
     if (!syncEnabled(this.env) || this.legacyBlocked) throw new Error('Avatar outbox is not ready.');
