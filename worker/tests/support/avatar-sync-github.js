@@ -67,7 +67,8 @@ function buildTree(server, body) {
 }
 function write(server, resource, body, kind) {
   if (resource === 'git/blobs') {
-    const sha = blobHash(Buffer.from(body.content, 'base64')); server.blobs.set(sha, body.content); return Response.json({ sha });
+    const bytes = Buffer.from(body.content, body.encoding === 'utf-8' ? 'utf8' : 'base64');
+    const sha = blobHash(bytes); server.blobs.set(sha, bytes.toString('base64')); return Response.json({ sha });
   }
   if (resource === 'git/trees') return buildTree(server, body);
   if (resource === 'git/commits') {
@@ -84,6 +85,7 @@ export function createSyntheticGitHub({ source = { [sourcePath]: 'RIFF0000WEBPin
   const server = { blobs: new Map(), trees: new Map(), commits: new Map(), calls: [], sequence: 0 };
   server.source = files => snapshot(server, files, 'source'); server.target = files => snapshot(server, files, 'target');
   server.targetFiles = () => Object.fromEntries(flatten(server, server.commits.get(server.targetHead).tree).filter(entry => entry.type === 'blob').map(entry => [entry.path, Buffer.from(server.blobs.get(entry.sha), 'base64').toString()]));
+  server.sourceFiles = () => Object.fromEntries(flatten(server, server.commits.get(server.sourceHead).tree).filter(entry => entry.type === 'blob').map(entry => [entry.path, Buffer.from(server.blobs.get(entry.sha), 'base64').toString()]));
   server.source(source); server.target(target);
   server.fetch = async (url, options = {}) => {
     const parsed = new URL(url), path = parsed.pathname;

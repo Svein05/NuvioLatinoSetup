@@ -1,0 +1,2395 @@
+{
+  "version": 1,
+  "sourceRevision": "35eeb8c788f9acfdbf399f4b7beb926bc6f69d22",
+  "avatars": [
+    {
+      "id": "av_5ebc8df2a788422ab1d2d5dc07bcce4c",
+      "path": "IconsStyle/Black Clover/Asta (Berserker).webp",
+      "sha": "1bb15cb3bb5c4e7c241a50fe4a0ff22d2f34e692",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "IconsStyle/Black Clover/Asta (Berserker).webp"
+      ]
+    },
+    {
+      "id": "av_18940d1fb44a467082d9c454de98283b",
+      "path": "IconsStyle/Black Clover/Asta (Unite).webp",
+      "sha": "d58c50974ebda8eafef35283365f24e55d3bb0bd",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "IconsStyle/Black Clover/Asta (Unite).webp"
+      ]
+    },
+    {
+      "id": "av_020342bae9c640699f9334afb83ec910",
+      "path": "IconsStyle/Naruto Shippuden/NarutoShippuden_NarutoUzumaki.webp",
+      "sha": "a191e44279d0583ca058a1547375a44a45c48a1b",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "IconsStyle/Naruto Shippuden/NarutoShippuden_NarutoUzumaki.webp"
+      ]
+    },
+    {
+      "id": "av_dc239d7395004337ba854b57eefbbc60",
+      "path": "IconsStyle/Naruto/Naruto_NarutoUzumaki.webp",
+      "sha": "80e3230977ae1eb438dc44644e3f385e98c141ff",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "IconsStyle/Naruto/Naruto_NarutoUzumaki.webp"
+      ]
+    },
+    {
+      "id": "av_89df299b56474cb9b6fb06753713c65d",
+      "path": "IconsStyle/Naruto/Naruto_NarutoUzumaki2.webp",
+      "sha": "027ad55624d628f7ebfa0717ac8ae37813029b6b",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "IconsStyle/Naruto/Naruto_NarutoUzumaki2.webp"
+      ]
+    },
+    {
+      "id": "av_8b87ca3375304d7f918405628c0c24b6",
+      "path": "MangaStyle/Black Clover/Asta (Berserker).webp",
+      "sha": "b689ba5aea86a8ef2bcb22b86b3f61c0ee867638",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Asta (Berserker).webp"
+      ]
+    },
+    {
+      "id": "av_dbee98ee85ab4795918ab413afe4ab69",
+      "path": "MangaStyle/Black Clover/Asta (Demon).webp",
+      "sha": "d3ca892cb7a3ea6b2a44d5e64f58be51f5ad3eb5",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Asta (Demon).webp"
+      ]
+    },
+    {
+      "id": "av_dcc7c84fce03426788cac5026978eb5b",
+      "path": "MangaStyle/Black Clover/Asta (Demon)2.webp",
+      "sha": "deda99b5a945db5b8001770755e86a6036237299",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Asta (Demon)2.webp"
+      ]
+    },
+    {
+      "id": "av_6b910a6a5bcd4a17bde371db7c70d67d",
+      "path": "MangaStyle/Black Clover/Asta (Unite).webp",
+      "sha": "c8819da23a7c1f45ed6653b382b62f373560e204",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Asta (Unite).webp"
+      ]
+    },
+    {
+      "id": "av_5b515c8010bf485caca39361ff5cd75d",
+      "path": "MangaStyle/Black Clover/Asta (Unite)2.webp",
+      "sha": "b32d1132ff07941a7c8fbc81dd320b0789dfc3f9",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Asta (Unite)2.webp"
+      ]
+    },
+    {
+      "id": "av_0c848821acc6492c8e5631ebd68717d0",
+      "path": "MangaStyle/Black Clover/Asta.webp",
+      "sha": "9aa45caded2b1bddd68de8722e68dc76bfe00030",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Asta.webp"
+      ]
+    },
+    {
+      "id": "av_6176ca05942f4349921dfd27b534d55b",
+      "path": "MangaStyle/Black Clover/Asta2.webp",
+      "sha": "d81db02a67d6f89319b95da368d0dae13401e700",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Asta2.webp"
+      ]
+    },
+    {
+      "id": "av_85472b3d771c498a8a84d92ab26c7ce4",
+      "path": "MangaStyle/Black Clover/Asta3.webp",
+      "sha": "54c0f756cfd3a5e22e57e528b055a2e1f71d9f17",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Asta3.webp"
+      ]
+    },
+    {
+      "id": "av_b02059cb922a42c5a01630a724ca1b91",
+      "path": "MangaStyle/Black Clover/Noelle (Valkyrie).webp",
+      "sha": "149bb2a8f087a8dd5dcc1bd24ce4f650ef79fbe6",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Noelle (Valkyrie).webp"
+      ]
+    },
+    {
+      "id": "av_2a7ed78c477544a5ab513f73e65763d9",
+      "path": "MangaStyle/Black Clover/Noelle (Valkyrie)2.webp",
+      "sha": "0d2cb49fe9decd606b9415a7e29a93cd63c3309b",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Noelle (Valkyrie)2.webp"
+      ]
+    },
+    {
+      "id": "av_5a3745305f8d4a968f40089091a41ca1",
+      "path": "MangaStyle/Black Clover/Noelle.webp",
+      "sha": "d40610e8d02772a0b63d70e8a2d18a7747793f74",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Noelle.webp"
+      ]
+    },
+    {
+      "id": "av_bda550c435d741f1abd62f56b5e9ceae",
+      "path": "MangaStyle/Black Clover/Noelle2.webp",
+      "sha": "a93ca605fd5b34322b046c09ee7a1ef8714c7cd2",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Noelle2.webp"
+      ]
+    },
+    {
+      "id": "av_94991b0ad9f4431999f2c7d6b9887e01",
+      "path": "MangaStyle/Black Clover/Yuno (Elf).webp",
+      "sha": "3b0ace8996d23848efa91f5527333aa6ff5644c1",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Yuno (Elf).webp"
+      ]
+    },
+    {
+      "id": "av_6c0e1344306e40db81301d4847906bcf",
+      "path": "MangaStyle/Black Clover/Yuno.webp",
+      "sha": "e54d97f7fb2b07b8663f6132b807c2f9cc7f57fb",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Yuno.webp"
+      ]
+    },
+    {
+      "id": "av_7019b9c271764d81abb3b0d952bf15ce",
+      "path": "MangaStyle/Black Clover/Yuno2.webp",
+      "sha": "24dc1f5550cae42222bcd9ec29e6c5c732a916b7",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Black Clover/Yuno2.webp"
+      ]
+    },
+    {
+      "id": "av_d5d11df1272c4072a9fdfa19b6a41f6b",
+      "path": "MangaStyle/Jujutsu Kaisen/Gojo.webp",
+      "sha": "e0129e005ae0079cef26d711e2d17a64f6494458",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Jujutsu Kaisen/Gojo.webp"
+      ]
+    },
+    {
+      "id": "av_4f66bf12595a4f10899f631ebdeedb09",
+      "path": "MangaStyle/Jujutsu Kaisen/Gojo2.webp",
+      "sha": "7fe9221e1eae71e25540d8d5d3ace7744172199c",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Jujutsu Kaisen/Gojo2.webp"
+      ]
+    },
+    {
+      "id": "av_7184ff7256114f7ab3d21cebde71725f",
+      "path": "MangaStyle/Jujutsu Kaisen/Gojo3.webp",
+      "sha": "02ee1a58b9847140fe2c25429e280e160f7143ca",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Jujutsu Kaisen/Gojo3.webp"
+      ]
+    },
+    {
+      "id": "av_3be7ec5a89fb47d7a6048a27eb6bf554",
+      "path": "MangaStyle/Jujutsu Kaisen/Itadori.webp",
+      "sha": "20bd632ca00ff1f80983e6782b43d24aff1aa29c",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Jujutsu Kaisen/Itadori.webp"
+      ]
+    },
+    {
+      "id": "av_f99c6efe4cae49c9a58b5cc9141e96af",
+      "path": "MangaStyle/Jujutsu Kaisen/Itadori2.webp",
+      "sha": "12c139f087ce49ea1d87029bc91947bd4cf9cd99",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Jujutsu Kaisen/Itadori2.webp"
+      ]
+    },
+    {
+      "id": "av_eccdeb09cb34478a811b91322811be42",
+      "path": "MangaStyle/Jujutsu Kaisen/Itadori3.webp",
+      "sha": "90176728486da7f734d8ab607175df5c4002fc6a",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Jujutsu Kaisen/Itadori3.webp"
+      ]
+    },
+    {
+      "id": "av_ad654e591ed847f7a35f12c2cc19f4ae",
+      "path": "MangaStyle/Jujutsu Kaisen/Itadori4.webp",
+      "sha": "c1926d07e37a7e1a86e89e1e0a191b9ecd0911b1",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Jujutsu Kaisen/Itadori4.webp"
+      ]
+    },
+    {
+      "id": "av_ecdd6688cb2b4b71849910ae99b5dc39",
+      "path": "MangaStyle/Jujutsu Kaisen/Itadori5.webp",
+      "sha": "b1df7ec6f25cb405f53a292ebe3667dfb48aaa80",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Jujutsu Kaisen/Itadori5.webp"
+      ]
+    },
+    {
+      "id": "av_432b71489a374da286f082bba10b2d03",
+      "path": "MangaStyle/Jujutsu Kaisen/Megumin.webp",
+      "sha": "22bd9e00b4fac0685e8a88215614d74739c4feda",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Jujutsu Kaisen/Megumin.webp"
+      ]
+    },
+    {
+      "id": "av_48c9bd29264843e89e09fc9b8f3fc391",
+      "path": "MangaStyle/Jujutsu Kaisen/Megumin2.webp",
+      "sha": "842d5c5ed485a0a66644db72887506a42c86e9ed",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Jujutsu Kaisen/Megumin2.webp"
+      ]
+    },
+    {
+      "id": "av_1209d669e4bf4a29b3f0440186c917f8",
+      "path": "MangaStyle/Naruto Shippuden/Itachi Uchiha.webp",
+      "sha": "c7aa028ccab845f64a8121838182890be40d1dd7",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Itachi Uchiha.webp"
+      ]
+    },
+    {
+      "id": "av_5b205d0be8164c579d6fa1c8b4d95fdd",
+      "path": "MangaStyle/Naruto Shippuden/Itachi Uchiha2.webp",
+      "sha": "da4ea7e98fd365599dbb4d129cfba90d2c7be5b7",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Itachi Uchiha2.webp"
+      ]
+    },
+    {
+      "id": "av_e166708d7c404445abcb505e9addc424",
+      "path": "MangaStyle/Naruto Shippuden/Konan.webp",
+      "sha": "f9febc37e1cd88e883b2a257c46d97f49bf2cab8",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Konan.webp"
+      ]
+    },
+    {
+      "id": "av_a9cfc00ec17340eeb35be0f926c6afac",
+      "path": "MangaStyle/Naruto Shippuden/Nagato.webp",
+      "sha": "bec17241e2b4558378cf59f431e26606f2581a0a",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Nagato.webp"
+      ]
+    },
+    {
+      "id": "av_fb5d861c5f0d481f911c4f433025ac13",
+      "path": "MangaStyle/Naruto Shippuden/Naruto.webp",
+      "sha": "70b3bb61d7705b4192ad14185d4254e0ecc2febe",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Naruto.webp"
+      ]
+    },
+    {
+      "id": "av_ad173df8cc2d4747a5957791cf6b0fd7",
+      "path": "MangaStyle/Naruto Shippuden/Pain.webp",
+      "sha": "eee241c5e9a63476adc76f147bf6554c91339b26",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Pain.webp"
+      ]
+    },
+    {
+      "id": "av_6b733361379944dcb2c1cc79352adf0a",
+      "path": "MangaStyle/Naruto Shippuden/Pain2.webp",
+      "sha": "b45bddfa4c55703775c98f052ad043caa2a3f892",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Pain2.webp"
+      ]
+    },
+    {
+      "id": "av_1251c3a483cb4b9a97cf74534c98c332",
+      "path": "MangaStyle/Naruto Shippuden/Pain3.webp",
+      "sha": "45501bbcd6a06199a3252c61d7eb86e9d2795198",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Pain3.webp"
+      ]
+    },
+    {
+      "id": "av_3b9f751a140f4dc0b3edbef76373dd89",
+      "path": "MangaStyle/Naruto Shippuden/Sasuke Uchiha.webp",
+      "sha": "40652d9d676938d268043e7c478393be2a376950",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Sasuke Uchiha.webp"
+      ]
+    },
+    {
+      "id": "av_180c6e9843b748419cd483bea42186be",
+      "path": "MangaStyle/Naruto Shippuden/Sasuke Uchiha2.webp",
+      "sha": "b0436a57eb81bf4ba7b318ad22d216199e4af2fb",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Sasuke Uchiha2.webp"
+      ]
+    },
+    {
+      "id": "av_564c0894bb6d41018efa834bdd2331f4",
+      "path": "MangaStyle/Naruto Shippuden/Sasuke Uchiha3.webp",
+      "sha": "7d72b1b2795a7d7d1927323c9afbd2bf0164139f",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Sasuke Uchiha3.webp"
+      ]
+    },
+    {
+      "id": "av_a9fd7f53b61e40379a6b109f90b3a450",
+      "path": "MangaStyle/Naruto Shippuden/Shikamaru.webp",
+      "sha": "b122dfba5c74988ec68d3b231fb8cf84db5d37e3",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto Shippuden/Shikamaru.webp"
+      ]
+    },
+    {
+      "id": "av_b13788a68d9842c9af678f805cc51182",
+      "path": "MangaStyle/Naruto/Gaara.webp",
+      "sha": "2e5fcfa08a0b9d4d389fc6c0c5206dd6cc2c683e",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Gaara.webp"
+      ]
+    },
+    {
+      "id": "av_cb03934980cd41c48376632b2b9f1c51",
+      "path": "MangaStyle/Naruto/Gaara2.webp",
+      "sha": "c29cb684710dd8668b88fa0ec32b4b594b524025",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Gaara2.webp"
+      ]
+    },
+    {
+      "id": "av_501b17b473d140fd8c5d70adc0f91a4f",
+      "path": "MangaStyle/Naruto/Gaara3.webp",
+      "sha": "0dec5c208237e5de939aae65d2dc77682c08f7d4",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Gaara3.webp"
+      ]
+    },
+    {
+      "id": "av_b829a2fb1029420e977eb39e8a542bd3",
+      "path": "MangaStyle/Naruto/Hinata.webp",
+      "sha": "4fdd26a6f6ede0e586ebd8e97fd16993cc6e8dfe",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Hinata.webp"
+      ]
+    },
+    {
+      "id": "av_23e403d0b87c41a1b7e50465a22df317",
+      "path": "MangaStyle/Naruto/Hinata2.webp",
+      "sha": "978e6c21fef8a2185c25a23523a081c1141c62eb",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Hinata2.webp"
+      ]
+    },
+    {
+      "id": "av_1fa7aa2f2f1841b38608de9bf2492d31",
+      "path": "MangaStyle/Naruto/Kiba.webp",
+      "sha": "81fe619b326b32db9e5af79315d775a71e45297e",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Kiba.webp"
+      ]
+    },
+    {
+      "id": "av_ffec68e04b964da69e84c3aa1dfb5dd9",
+      "path": "MangaStyle/Naruto/Naruto Uzumaki.webp",
+      "sha": "0eba2d0d004aad18a29fc07ef5eda7189a923135",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Naruto Uzumaki.webp"
+      ]
+    },
+    {
+      "id": "av_2eec6cb223ae44dc88529b24420247f3",
+      "path": "MangaStyle/Naruto/Neji.webp",
+      "sha": "396baf0b876601b795bbea583bd1b831790d4c19",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Neji.webp"
+      ]
+    },
+    {
+      "id": "av_85b5f945749e49abbbe618e9db076d68",
+      "path": "MangaStyle/Naruto/Neji2.webp",
+      "sha": "435b42bd7c237f75c5ef556da2248d306da98f99",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Neji2.webp"
+      ]
+    },
+    {
+      "id": "av_d3f93c1bf86e4a759f6abc70dfbc3023",
+      "path": "MangaStyle/Naruto/Rock Lee.webp",
+      "sha": "d039ed06467211c9e4931f4bbcdca8e33d55cc57",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Rock Lee.webp"
+      ]
+    },
+    {
+      "id": "av_2096bbf093f048fa91e2646281e4083e",
+      "path": "MangaStyle/Naruto/Rock Lee2.webp",
+      "sha": "50056a79c2bffa0226177c1c0e9cdb8b834e05a2",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Rock Lee2.webp"
+      ]
+    },
+    {
+      "id": "av_6c07af8944c8497a88ebdb0c5ad928c2",
+      "path": "MangaStyle/Naruto/Rock Lee3.webp",
+      "sha": "b8ff89c18b38097391f980ebd3158aec3954ffc2",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Rock Lee3.webp"
+      ]
+    },
+    {
+      "id": "av_392b29fe31624ecb8fb20378d07a0bbd",
+      "path": "MangaStyle/Naruto/Sakura.webp",
+      "sha": "41e173b65aa470d8086e35ca5412a0177e33ee9d",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Sakura.webp"
+      ]
+    },
+    {
+      "id": "av_faff4a3e9b384cc5b73b869c9cfc1404",
+      "path": "MangaStyle/Naruto/Sakura2.webp",
+      "sha": "431842b72af64a85fa9fda7ea950f2d76a9937bd",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Sakura2.webp"
+      ]
+    },
+    {
+      "id": "av_e9d00553d7854141a7977a4d59c94dcd",
+      "path": "MangaStyle/Naruto/Sasuke Uchiha.webp",
+      "sha": "ef143334efad842aff1ec351539f51b241bfa8ed",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Sasuke Uchiha.webp"
+      ]
+    },
+    {
+      "id": "av_f54c97531d8a4258a3fce141284cebe6",
+      "path": "MangaStyle/Naruto/Sasuke Uchiha2.webp",
+      "sha": "f819e39b4a4723883dde277e2f453d1d362790d2",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Sasuke Uchiha2.webp"
+      ]
+    },
+    {
+      "id": "av_3dce661bc067473787f86ddf4e097817",
+      "path": "MangaStyle/Naruto/Shikamaru.webp",
+      "sha": "27f2beddda63e907b1462e7faf3ce49169515c99",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "MangaStyle/Naruto/Shikamaru.webp"
+      ]
+    },
+    {
+      "id": "av_08cd823d77da49d48ba07daa73c1de51",
+      "path": "MangaStyle/Tokyo Ghoul/Kaneki Ken.webp",
+      "sha": "6dd70dc1eea9b66d7b4bf8cd425c469cf2d94106",
+      "active": true,
+      "aliases": [
+        "MangaStyle/TokyoGhoul/Kaneki Ken.webp"
+      ],
+      "legacyPaths": [
+        "MangaStyle/Tokyo Ghoul/Kaneki Ken.webp",
+        "MangaStyle/TokyoGhoul/Kaneki Ken.webp"
+      ]
+    },
+    {
+      "id": "av_71c2edda4a7d4b458306c093ff58642e",
+      "path": "MangaStyle/Tokyo Ghoul/Kaneki Ken2.webp",
+      "sha": "56fa7fb1cdf0d605852c216d4aac06b4e1b36ff6",
+      "active": true,
+      "aliases": [
+        "MangaStyle/TokyoGhoul/Kaneki Ken2.webp"
+      ],
+      "legacyPaths": [
+        "MangaStyle/Tokyo Ghoul/Kaneki Ken2.webp",
+        "MangaStyle/TokyoGhoul/Kaneki Ken2.webp"
+      ]
+    },
+    {
+      "id": "av_7a28a3e86a364df7b1e8ccf9bfad350a",
+      "path": "MangaStyle/Tokyo Ghoul/Kaneki Ken3.webp",
+      "sha": "6e595bf5e2a9d7847d56533809e615fd1f2ec062",
+      "active": true,
+      "aliases": [
+        "MangaStyle/TokyoGhoul/Kaneki Ken3.webp"
+      ],
+      "legacyPaths": [
+        "MangaStyle/Tokyo Ghoul/Kaneki Ken3.webp",
+        "MangaStyle/TokyoGhoul/Kaneki Ken3.webp"
+      ]
+    },
+    {
+      "id": "av_7a81a1015cc643ce952722221c59da24",
+      "path": "MangaStyle/Tokyo Ghoul/Touka.webp",
+      "sha": "38440641670caec7cbe6872f297e6c22935d2443",
+      "active": true,
+      "aliases": [
+        "MangaStyle/TokyoGhoul/Touka.webp"
+      ],
+      "legacyPaths": [
+        "MangaStyle/Tokyo Ghoul/Touka.webp",
+        "MangaStyle/TokyoGhoul/Touka.webp"
+      ]
+    },
+    {
+      "id": "av_79151df0ee5f47f3ae9dcbaa236e9fed",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Doraemon1.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Doraemon1.webp",
+      "sha": "c9c449a40493655a11079692648019c0d723e3de",
+      "active": true
+    },
+    {
+      "id": "av_30705d74d6ba4ddbb0c96b76f656f88a",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Doraemon2.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Doraemon2.webp",
+      "sha": "a3dad64e909a05232d1a2ddfa22426db5f5fa756",
+      "active": true
+    },
+    {
+      "id": "av_b28040cfb9874b8ca0a87d491e49df19",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Goda1.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Goda1.webp",
+      "sha": "339cf642ba5f086de79302c95c6479bbe55894b6",
+      "active": true
+    },
+    {
+      "id": "av_9211ed3721424374bc6cd040f1fad214",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Goda2.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Goda2.webp",
+      "sha": "f1d68bb03afa493745d5359eea2e9d727b41c197",
+      "active": true
+    },
+    {
+      "id": "av_76354aff33c841009bf42351b66e1a0e",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Nobita1.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Nobita1.webp",
+      "sha": "94bbca0af2fb8c6b11412e22388db471bdf6e742",
+      "active": true
+    },
+    {
+      "id": "av_58fb2d4326e54897bde99a952842b2c6",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Nobita2.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Nobita2.webp",
+      "sha": "329ba89204ec8748fcaebad943a1e0345341d288",
+      "active": true
+    },
+    {
+      "id": "av_18b40f8811e14b3e90540477f4dd671c",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Shizuka1.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Shizuka1.webp",
+      "sha": "3d628f2933f5ae7f4848ae712b79ced151658263",
+      "active": true
+    },
+    {
+      "id": "av_4b9969b25dc140f8b7f4f385c016fb64",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Shizuka2.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Shizuka2.webp",
+      "sha": "e29c51c60bf9d48200352c5d43221b51bf432421",
+      "active": true
+    },
+    {
+      "id": "av_2cbc7a39c5c244b192e4135611bec21b",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Suneo1.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Suneo1.webp",
+      "sha": "a3ae1b6326da9ce0455e4cf85f20623bca4a627a",
+      "active": true
+    },
+    {
+      "id": "av_a2ce104f34354c13a206177e5abf104f",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Suneo2.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Suneo2.webp",
+      "sha": "fd8692ba53bc3214aa2295be99a316cead691231",
+      "active": true
+    },
+    {
+      "id": "av_9d7b9945de614c6ba317029f636cae22",
+      "path": "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/H.E.R.B.I.E..webp",
+      "sha": "695169ad6d7cef6e1c76dacd11b6c22197a1402e",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/4 Fantasticos: Primeros Pasos/H.E.R.B.I.E..webp",
+        "NetflixStyle/4 Fantasticos/H.E.R.B.I.E..webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/H.E.R.B.I.E..webp",
+        "NetflixStyle/4 Fantasticos: Primeros Pasos/H.E.R.B.I.E..webp",
+        "NetflixStyle/4 Fantasticos/H.E.R.B.I.E..webp"
+      ]
+    },
+    {
+      "id": "av_a811f4c562f04f5cb581e3b81682e0e7",
+      "path": "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/La Antorcha Humana.webp",
+      "sha": "8ca0ee97d2645783d89d0bf36db6e31b6a30c370",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/4 Fantasticos: Primeros Pasos/La Antorcha Humana.webp",
+        "NetflixStyle/4 Fantasticos/La Antorcha Humana.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/La Antorcha Humana.webp",
+        "NetflixStyle/4 Fantasticos: Primeros Pasos/La Antorcha Humana.webp",
+        "NetflixStyle/4 Fantasticos/La Antorcha Humana.webp"
+      ]
+    },
+    {
+      "id": "av_2d44263613854170905b48ce8ddd7ffd",
+      "path": "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/La Mole.webp",
+      "sha": "2d0517e407ce5a6008fd8da130e00abbf7ccffd0",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/4 Fantasticos: Primeros Pasos/La Mole.webp",
+        "NetflixStyle/4 Fantasticos/La Mole.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/La Mole.webp",
+        "NetflixStyle/4 Fantasticos: Primeros Pasos/La Mole.webp",
+        "NetflixStyle/4 Fantasticos/La Mole.webp"
+      ]
+    },
+    {
+      "id": "av_19c035b5fabf4ed7813cdd064712b6c9",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/Mujer Invisible.webp"
+      ],
+      "path": "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/Mujer Invisible.webp",
+      "sha": "45819ff1d064f5d5c58ed4e2366aa0463be0cda3",
+      "active": true
+    },
+    {
+      "id": "av_6daaccfd8fc2408e96ec31bc1989102b",
+      "path": "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/Sr. Fantástico.webp",
+      "sha": "e9d4849b5489541664b87b592621aff8a58c9155",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/4 Fantasticos: Primeros Pasos/Sr. Fantástico.webp",
+        "NetflixStyle/4 Fantasticos/Sr. Fantástico.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/Sr. Fantástico.webp",
+        "NetflixStyle/4 Fantasticos: Primeros Pasos/Sr. Fantástico.webp",
+        "NetflixStyle/4 Fantasticos/Sr. Fantástico.webp"
+      ]
+    },
+    {
+      "id": "av_9f272661995843c88b8e1451365717c2",
+      "path": "NetflixStyle/Los Simpsons/Abuelo Simpson.webp",
+      "sha": "31b196031047cf5ec60f3600c2a807359f98229c",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Abuelo Simpson.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Abuelo Simpson.webp",
+        "NetflixStyle/LosSimpsons/Abuelo Simpson.webp"
+      ]
+    },
+    {
+      "id": "av_d40122486bc24aa3884021832bbc43d0",
+      "path": "NetflixStyle/Los Simpsons/Ayudante de Santa.webp",
+      "sha": "677e5e198486bcc2789c1bd0cb69bdabbde25ec6",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Ayudante de Santa.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Ayudante de Santa.webp",
+        "NetflixStyle/LosSimpsons/Ayudante de Santa.webp"
+      ]
+    },
+    {
+      "id": "av_63de8e30e7cd455482c769afdbc61fd5",
+      "path": "NetflixStyle/Los Simpsons/Bart Simpson.webp",
+      "sha": "ced596c5666319080d4cff1e91addfe7503e7cb5",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Bart Simpson.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Bart Simpson.webp",
+        "NetflixStyle/LosSimpsons/Bart Simpson.webp"
+      ]
+    },
+    {
+      "id": "av_8123581af44149ce98ca2245c65aedc4",
+      "path": "NetflixStyle/Los Simpsons/Bob Patiño.webp",
+      "sha": "64a3e57e8f1e82fe3e9843f425106f8f49297335",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Bob Patiño.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Bob Patiño.webp",
+        "NetflixStyle/LosSimpsons/Bob Patiño.webp"
+      ]
+    },
+    {
+      "id": "av_36ee3e8e1bd247de9588372f6247fa85",
+      "path": "NetflixStyle/Los Simpsons/Director Skinner.webp",
+      "sha": "94170dffa4fb72ceabbb8b53afec60ac8785605b",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Director Skinner.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Director Skinner.webp",
+        "NetflixStyle/LosSimpsons/Director Skinner.webp"
+      ]
+    },
+    {
+      "id": "av_d203084a192d412b970e6e53cbc83671",
+      "path": "NetflixStyle/Los Simpsons/Homero Simpson.webp",
+      "sha": "4232b0e3887d040f55a211dbfa303646df51b6d2",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Homero Simpson.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Homero Simpson.webp",
+        "NetflixStyle/LosSimpsons/Homero Simpson.webp"
+      ]
+    },
+    {
+      "id": "av_ebb73ba85ef44ed7af963982666ab9c7",
+      "path": "NetflixStyle/Los Simpsons/Jefe Gorgory.webp",
+      "sha": "64cf1d1e1e85a0179d3bac7caba0e3e009bfbd2f",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Jefe Gorgory.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Jefe Gorgory.webp",
+        "NetflixStyle/LosSimpsons/Jefe Gorgory.webp"
+      ]
+    },
+    {
+      "id": "av_a968d72fab3b4553a343e156b5efb369",
+      "path": "NetflixStyle/Los Simpsons/Krusty el Payaso.webp",
+      "sha": "b26ef3c143c13c1331b1b482a82aaebb566801d0",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Krusty el Payaso.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Krusty el Payaso.webp",
+        "NetflixStyle/LosSimpsons/Krusty el Payaso.webp"
+      ]
+    },
+    {
+      "id": "av_17cdd60d0f4d400cbd3f82c900df72ea",
+      "path": "NetflixStyle/Los Simpsons/Lisa Simpson.webp",
+      "sha": "eef2e5906b481ad5a2db0d2fb228bcb7e50a7ebb",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Lisa Simpson.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Lisa Simpson.webp",
+        "NetflixStyle/LosSimpsons/Lisa Simpson.webp"
+      ]
+    },
+    {
+      "id": "av_69ef9b1573c74d99b837dc17a20c0e16",
+      "path": "NetflixStyle/Los Simpsons/Maggie Simpson.webp",
+      "sha": "d63f7ce603eee575b160c9828b4e89138a31426f",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Maggie Simpson.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Maggie Simpson.webp",
+        "NetflixStyle/LosSimpsons/Maggie Simpson.webp"
+      ]
+    },
+    {
+      "id": "av_7d6d3fcf45e1496e8771c7a484523fa8",
+      "path": "NetflixStyle/Los Simpsons/Marge Simpson.webp",
+      "sha": "578dbad07817d602234696c9f1a372381c739575",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Marge Simpson.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Marge Simpson.webp",
+        "NetflixStyle/LosSimpsons/Marge Simpson.webp"
+      ]
+    },
+    {
+      "id": "av_5621a2346f8a41daa840793e6920451d",
+      "path": "NetflixStyle/Los Simpsons/Milhouse Van Houten.webp",
+      "sha": "71891c6a715b73035cc11eb50421f0774a0bab7b",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Milhouse Van Houten.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Milhouse Van Houten.webp",
+        "NetflixStyle/LosSimpsons/Milhouse Van Houten.webp"
+      ]
+    },
+    {
+      "id": "av_701a7b1f25414870afbf9ce49173996b",
+      "path": "NetflixStyle/Los Simpsons/Moe Szyslak.webp",
+      "sha": "e224f6a162bc2ae186e6aba22e77caa60b2ded3b",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Moe Szyslak.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Moe Szyslak.webp",
+        "NetflixStyle/LosSimpsons/Moe Szyslak.webp"
+      ]
+    },
+    {
+      "id": "av_5c13443e06cd4f4b922684b21faccbdd",
+      "path": "NetflixStyle/Los Simpsons/Ned Flanders.webp",
+      "sha": "9fe811b4d438407c9411aa64a9071963c597957b",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Ned Flanders.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Ned Flanders.webp",
+        "NetflixStyle/LosSimpsons/Ned Flanders.webp"
+      ]
+    },
+    {
+      "id": "av_853e07e869224188ae5fad7af9799cfc",
+      "path": "NetflixStyle/Los Simpsons/Nelson Muntz.webp",
+      "sha": "8ef5a46ce268bd7fd0c26cb2548266838dd9c993",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Nelson Muntz.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Nelson Muntz.webp",
+        "NetflixStyle/LosSimpsons/Nelson Muntz.webp"
+      ]
+    },
+    {
+      "id": "av_58119f01ccc74b878f03e068df66d08e",
+      "path": "NetflixStyle/Los Simpsons/Patty Bouvier.webp",
+      "sha": "92eab7239ab5a737bd1966d2842777ec699ba01a",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Patty Bouvier.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Patty Bouvier.webp",
+        "NetflixStyle/LosSimpsons/Patty Bouvier.webp"
+      ]
+    },
+    {
+      "id": "av_8d7a52a233bb4e72a15a9903298559cc",
+      "path": "NetflixStyle/Los Simpsons/Selma Bouvier.webp",
+      "sha": "8a0ac73d5316fffec58740d0a1ed1f57de835599",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Selma Bouvier.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Selma Bouvier.webp",
+        "NetflixStyle/LosSimpsons/Selma Bouvier.webp"
+      ]
+    },
+    {
+      "id": "av_3a7ff132a0e54498a59a2c02f273e436",
+      "path": "NetflixStyle/Los Simpsons/Sr. Burns.webp",
+      "sha": "ec5cd08c15ad382bccd8cc247690b7d55748e4f5",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Sr. Burns.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Sr. Burns.webp",
+        "NetflixStyle/LosSimpsons/Sr. Burns.webp"
+      ]
+    },
+    {
+      "id": "av_740ca44982f3475a9c315a6f58df656a",
+      "path": "NetflixStyle/Los Simpsons/Waylon Smithers.webp",
+      "sha": "db796688cc7563d41728caa89b3dc8f6e9fb1e66",
+      "active": true,
+      "aliases": [
+        "NetflixStyle/LosSimpsons/Waylon Smithers.webp"
+      ],
+      "legacyPaths": [
+        "NetflixStyle/Los Simpsons/Waylon Smithers.webp",
+        "NetflixStyle/LosSimpsons/Waylon Smithers.webp"
+      ]
+    },
+    {
+      "id": "av_c302e046717c477cb2aed8100d812b38",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_AnkoMitarashi.webp",
+      "sha": "03253af1a37941b7b57ac387c95ab9b84d6b42d3",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_AnkoMitarashi.webp"
+      ]
+    },
+    {
+      "id": "av_c0c6ba6c3bf145a38cdda1ad6a1e4093",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_AsumaSarutobi.webp",
+      "sha": "e6a40d673c4f67a2468b057a412bda374d7f9a2c",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_AsumaSarutobi.webp"
+      ]
+    },
+    {
+      "id": "av_bea0697f07e54fceab4f6515cd22c2c8",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Baki.webp",
+      "sha": "94116cc8626c2b31026e3d938d1c8adb97373f6d",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Baki.webp"
+      ]
+    },
+    {
+      "id": "av_73ea7a9ea7574242aca007a3fe07149a",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_ChojiAkimichi.webp",
+      "sha": "7edd4f4ee921077269fbbdba1d7918f3561180f6",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_ChojiAkimichi.webp"
+      ]
+    },
+    {
+      "id": "av_1e9b11c8cfa343cc983492072113c171",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Deidara.webp",
+      "sha": "649e79a52bd3be5095d7c2d3b5ef60a002020776",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Deidara.webp"
+      ]
+    },
+    {
+      "id": "av_883a202702324607b286ab5c7e620452",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Gaara.webp",
+      "sha": "21721953f425806757a96d34c00f769936f88f62",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Gaara.webp"
+      ]
+    },
+    {
+      "id": "av_ffec729016ce4a3f9ff93fa682e1383a",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Hidan.webp",
+      "sha": "06d9733a5bca58eb92bc1c86c808b92b857083d5",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Hidan.webp"
+      ]
+    },
+    {
+      "id": "av_5f458e4a51124eefb79c64ef0ff95929",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_HinataHyuga.webp",
+      "sha": "8e691bc1dbdeb7a6dba49f05aed393de85af5390",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_HinataHyuga.webp"
+      ]
+    },
+    {
+      "id": "av_bb140ff9fe6246ac8bf66e3c28dcbc02",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_InoYamanaka.webp",
+      "sha": "e9987a82b9d47c356ef8ada9e90b4a0f89ae5903",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_InoYamanaka.webp"
+      ]
+    },
+    {
+      "id": "av_5069e90b95834d0a973c292c42650719",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_ItachiUchiha.webp",
+      "sha": "8f393d3724ff321a61833b65d9fb69ee928f0408",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_ItachiUchiha.webp"
+      ]
+    },
+    {
+      "id": "av_2dac4e2bc8bf46d4a29c86963a766d2d",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Jiraiya.webp",
+      "sha": "0d919e14c0af7b17acad020189fed6d8ec7dea2a",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Jiraiya.webp"
+      ]
+    },
+    {
+      "id": "av_36676670d35641139ebbd7277c1b885e",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_KabutoYakushi.webp",
+      "sha": "061bc6b05aeb551b109de8d2f9bd6d3ad71f0250",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_KabutoYakushi.webp"
+      ]
+    },
+    {
+      "id": "av_619655b3d852412abd49f70f9eb7b610",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_KakashiHatake.webp",
+      "sha": "a2cb8b5671b8dfefb59a218a577cebef08b0d657",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_KakashiHatake.webp"
+      ]
+    },
+    {
+      "id": "av_b16627f186e346ea84d8248181b3a7b9",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Kankuro.webp",
+      "sha": "1d6ec3edbeea2b7d7d91a6c68d1f30aee10d4d03",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Kankuro.webp"
+      ]
+    },
+    {
+      "id": "av_e0ce030a471f43b7a9b51061cfe72418",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_KibaInuzuka.webp",
+      "sha": "ab0a64c5adc868bac000b6f7016fcfb7b15cfa86",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_KibaInuzuka.webp"
+      ]
+    },
+    {
+      "id": "av_a045c23a00224616b528f8678ff9b2f8",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_KisameHoshigaki.webp",
+      "sha": "1efea2ebcf8a0d6193aedee392373d29b3528a62",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_KisameHoshigaki.webp"
+      ]
+    },
+    {
+      "id": "av_8c833c29f06b4fe4931202275b5b8793",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_KurenaiYuhi.webp",
+      "sha": "cdcd29cebffe1a6f760e924775d67f2b7fe9a79c",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_KurenaiYuhi.webp"
+      ]
+    },
+    {
+      "id": "av_e73b78615d8b43ce9c6151799e81c860",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_MightGuy.webp",
+      "sha": "109464a94476d56daa50e7c284b43d6ecf8cb1d9",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_MightGuy.webp"
+      ]
+    },
+    {
+      "id": "av_1a598a39c2584973a7d2b12da24660d0",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_NarutoUzumaki.webp",
+      "sha": "6246168b4007b5739c40f31b3ff0822e49866a91",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_NarutoUzumaki.webp"
+      ]
+    },
+    {
+      "id": "av_5f010df337244068b9770a99079d0b9c",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_NejiHyuga.webp",
+      "sha": "d2433336e11383056b1d91e3017bdb30e6c247f6",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_NejiHyuga.webp"
+      ]
+    },
+    {
+      "id": "av_d44620580ccd4dc0b8fd18e2f40b9d40",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Orochimaru.webp",
+      "sha": "203973d825244a8c1c995fc3b54f6b40c4871833",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Orochimaru.webp"
+      ]
+    },
+    {
+      "id": "av_152997e7111e4e6e97822c1d54dd45c9",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_RockLee.webp",
+      "sha": "cd775513ad6931c7de70fb365577a65eda77ec32",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_RockLee.webp"
+      ]
+    },
+    {
+      "id": "av_9d86dabb37934319b213b462a90be3af",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Sai.webp",
+      "sha": "d716a14599bf5700eea310b828a0da7c8e9d7859",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Sai.webp"
+      ]
+    },
+    {
+      "id": "av_dbc60b9e708d4f6ebfbcf4b4cc8369a3",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_SakuraHaruno.webp",
+      "sha": "c528a880f2f42dce116ed39ac9548438da9301a6",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_SakuraHaruno.webp"
+      ]
+    },
+    {
+      "id": "av_ceb4d93792e64295a65d6db368f1a6e1",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Sasori1.webp",
+      "sha": "5bbabff7a089c9dbaa44984e9dd29106f0b7c516",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Sasori1.webp"
+      ]
+    },
+    {
+      "id": "av_6fefe4b18cbf4b86b5fcc237ded889f7",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Sasori2.webp",
+      "sha": "75e6c6f8bee0229a3d5c58bf3739192f75f15011",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Sasori2.webp"
+      ]
+    },
+    {
+      "id": "av_a82ee2a77e7e4b719dca2a10d5663203",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_SasukeUchiha.webp",
+      "sha": "e778faf4e560291f290abbbde481188e35dae1a9",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_SasukeUchiha.webp"
+      ]
+    },
+    {
+      "id": "av_ae0f6a5913314c5e8ef882abb69421dd",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_ShikamaruNara.webp",
+      "sha": "646b78f746f4b8164a2182692a39817e937dc873",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_ShikamaruNara.webp"
+      ]
+    },
+    {
+      "id": "av_dcfe9b5bb1c446b080f67ad823a5e4f5",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_ShinoAburame.webp",
+      "sha": "3f30ba836b6f87e10870389934ee3e739459f4b6",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_ShinoAburame.webp"
+      ]
+    },
+    {
+      "id": "av_1ecee7cf05444cf5a49e54cec20250d5",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Temari.webp",
+      "sha": "da0604d68dc79f7adbafe26594bd7696765c1586",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Temari.webp"
+      ]
+    },
+    {
+      "id": "av_e62538a4eeb1469e9a667221eb08294a",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Tsunade.webp",
+      "sha": "429d91e6a9e10e02f59188b47687a0067fd73465",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Tsunade.webp"
+      ]
+    },
+    {
+      "id": "av_0af333ce952d4a2588e830c7e7612ee5",
+      "path": "NetflixStyle/Naruto Shippuden/NarutoShippuden_Yamato.webp",
+      "sha": "e8d66630081f981bbad241cd99198c229ab9cae0",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Naruto Shippuden/NarutoShippuden_Yamato.webp"
+      ]
+    },
+    {
+      "id": "av_a765afd1c9b649eebe3b9a5656fafc00",
+      "path": "NetflixStyle/One Piece/OnePiece_Brook.webp",
+      "sha": "b871eec553e2f41da6092cbf3c46c3b5caafa175",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_Brook.webp"
+      ]
+    },
+    {
+      "id": "av_f3b354ebd3264e83b6cc42e724a3d4fd",
+      "path": "NetflixStyle/One Piece/OnePiece_Franky.webp",
+      "sha": "cb34a1174e88b6a09a5a0f1c051f47e1deef854d",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_Franky.webp"
+      ]
+    },
+    {
+      "id": "av_1967a1bf8ab84703aa096551bebe724a",
+      "path": "NetflixStyle/One Piece/OnePiece_GoingMerry.webp",
+      "sha": "fe84d0a05c1dfe65d264d85d8fec0ce64876fe55",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_GoingMerry.webp"
+      ]
+    },
+    {
+      "id": "av_36689841ff0c48f483f27f741eae5e55",
+      "path": "NetflixStyle/One Piece/OnePiece_Jinbe.webp",
+      "sha": "f98328a418937d48820458d1abede5c9d1e94988",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_Jinbe.webp"
+      ]
+    },
+    {
+      "id": "av_355ec86cbcec47f8b41aca51f4ed1e04",
+      "path": "NetflixStyle/One Piece/OnePiece_MonkeyDLuffy1.webp",
+      "sha": "20c8b2afc7ee979299426fab2ca1b2c16fe76ef8",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_MonkeyDLuffy1.webp"
+      ]
+    },
+    {
+      "id": "av_cc238c0d67a543479606e43364455cac",
+      "path": "NetflixStyle/One Piece/OnePiece_MonkeyDLuffy2.webp",
+      "sha": "e06d9372a78e1254d1c99cbbda9b9b55b1e169a5",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_MonkeyDLuffy2.webp"
+      ]
+    },
+    {
+      "id": "av_9aa15cc3b37c4852b2b8709d331ba03a",
+      "path": "NetflixStyle/One Piece/OnePiece_Nami.webp",
+      "sha": "e89c34a6abf57504f7b6e870b5ec98e5ff67501e",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_Nami.webp"
+      ]
+    },
+    {
+      "id": "av_ae830a98a5c24c18ba0ee26bd33c36e9",
+      "path": "NetflixStyle/One Piece/OnePiece_NicoRobin.webp",
+      "sha": "37fb3ef098624af09cad6876982bd3e428efb1c9",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_NicoRobin.webp"
+      ]
+    },
+    {
+      "id": "av_1d05176a5bce475c87664e23799ac6d8",
+      "path": "NetflixStyle/One Piece/OnePiece_RoronoaZoro.webp",
+      "sha": "183ccbd43489f12e1ba5e325b17cc917b7043f95",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_RoronoaZoro.webp"
+      ]
+    },
+    {
+      "id": "av_3b19d50667d8466ab204ec696569711f",
+      "path": "NetflixStyle/One Piece/OnePiece_Sanji.webp",
+      "sha": "03664ac9606b4450f76a705745067c2496c1a0ca",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_Sanji.webp"
+      ]
+    },
+    {
+      "id": "av_4f9bf6ed4e064092943a13831b073f1c",
+      "path": "NetflixStyle/One Piece/OnePiece_ThousandSunny.webp",
+      "sha": "c5c94cd719935888b74f494669c242b667bd5885",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_ThousandSunny.webp"
+      ]
+    },
+    {
+      "id": "av_36f2e2d163e14b479f7a8b352be71339",
+      "path": "NetflixStyle/One Piece/OnePiece_TonyTonyChopper.webp",
+      "sha": "8b5b5da583327872031354cf369e8cc139f9d3e2",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_TonyTonyChopper.webp"
+      ]
+    },
+    {
+      "id": "av_792e1aa7f3db46c39b7e3d7b195a18ba",
+      "path": "NetflixStyle/One Piece/OnePiece_Usopp.webp",
+      "sha": "876de7347eabb7a554a6391f29734f04410c7ca0",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/One Piece/OnePiece_Usopp.webp"
+      ]
+    },
+    {
+      "id": "av_26342b5e8ac7438b94565bbc54f52c76",
+      "path": "NetflixStyle/Soul Eater/Blair (gato).webp",
+      "sha": "98e4acca71dec51dd9a568bec55043519fccf989",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Blair (gato).webp"
+      ]
+    },
+    {
+      "id": "av_15f7d76d12bb47ef8de0e6eba41a913a",
+      "path": "NetflixStyle/Soul Eater/Blair.webp",
+      "sha": "9bfe26bde7d59551b4e078bbb096e1f2db4f4e08",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Blair.webp"
+      ]
+    },
+    {
+      "id": "av_dd542ebf20f949a3b47fa2520651470c",
+      "path": "NetflixStyle/Soul Eater/Crona.webp",
+      "sha": "ead3d67b4b2863c4579c30edf755c5e1a554914a",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Crona.webp"
+      ]
+    },
+    {
+      "id": "av_928bc3932fd04de0aea848d971745f7f",
+      "path": "NetflixStyle/Soul Eater/Death the Kid .webp",
+      "sha": "f102f65be19f65cfd4a92fa8ec044ce41a0c6d75",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Death the Kid .webp"
+      ]
+    },
+    {
+      "id": "av_da1a8f31f37f4c8d929841dcdebec13c",
+      "path": "NetflixStyle/Soul Eater/Eruka (rana).webp",
+      "sha": "59076ce5082322ba8441c58036f8343de8cdcb05",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Eruka (rana).webp"
+      ]
+    },
+    {
+      "id": "av_53c0b69a51c84cd088ce36458fb08fda",
+      "path": "NetflixStyle/Soul Eater/Eruka.webp",
+      "sha": "c6716a82a5456cfe1d2b7812f1d5049027c1db7e",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Eruka.webp"
+      ]
+    },
+    {
+      "id": "av_66f713e629214f83b21d6408ad6df86e",
+      "path": "NetflixStyle/Soul Eater/Excalibur.webp",
+      "sha": "e76c2434ff949d8c6d82d40f303b9fa8cc56af86",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Excalibur.webp"
+      ]
+    },
+    {
+      "id": "av_ca594f3e642f48deb2df6df9629f2aa3",
+      "path": "NetflixStyle/Soul Eater/Franken Stein (1).webp",
+      "sha": "6b9d22d4244df0f20914baba6a2cf2c97f1ab11b",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Franken Stein (1).webp"
+      ]
+    },
+    {
+      "id": "av_190c0b0153f045bdba946a018f4fa6ab",
+      "path": "NetflixStyle/Soul Eater/Franken Stein (2).webp",
+      "sha": "d44e05735fdcbc132e44884bdd5a8aaa6c3d0b1f",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Franken Stein (2).webp"
+      ]
+    },
+    {
+      "id": "av_0ba2268648ce4b2ea44b07a3ac64be8d",
+      "path": "NetflixStyle/Soul Eater/Jack the Ripper.webp",
+      "sha": "b2813761517194fe9ab5c2b34969779bcac73fb8",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Jack the Ripper.webp"
+      ]
+    },
+    {
+      "id": "av_a4936badf9d14e8cb0321e52be601ed6",
+      "path": "NetflixStyle/Soul Eater/Liz Thompson.webp",
+      "sha": "a0fdebd9f4e70750b90e62843713100f0f034f43",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Liz Thompson.webp"
+      ]
+    },
+    {
+      "id": "av_c2403a6967874e49a626bc6ba7f5ab39",
+      "path": "NetflixStyle/Soul Eater/Maka Albarn (1).webp",
+      "sha": "fc95c384d2a967d3784a415d4780d326e31f66fa",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Maka Albarn (1).webp"
+      ]
+    },
+    {
+      "id": "av_eec251216f6046bbbb91ad2e6b00a871",
+      "path": "NetflixStyle/Soul Eater/Maka Albarn (2).webp",
+      "sha": "e460274fa0991d2f11802b42cff2b856fdd51f26",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Maka Albarn (2).webp"
+      ]
+    },
+    {
+      "id": "av_9ff4bd0af1c5496b9319d5b1cc901bcf",
+      "path": "NetflixStyle/Soul Eater/Medusa Gorgon (1).webp",
+      "sha": "2fa6e6482991b79baac8e519f0ad39dc6f35ac1c",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Medusa Gorgon (1).webp"
+      ]
+    },
+    {
+      "id": "av_2c503c58bab842419d0781b13e707f9f",
+      "path": "NetflixStyle/Soul Eater/Medusa Gorgon (2).webp",
+      "sha": "e1462a8c9b28d478c8a64ab84a8a34e5746895e7",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Medusa Gorgon (2).webp"
+      ]
+    },
+    {
+      "id": "av_3133d05667034705b004a6662248d307",
+      "path": "NetflixStyle/Soul Eater/Mizune (fusión 3 cuerpos).webp",
+      "sha": "eead7672384673a92642a1ee859eb2bc8683dc51",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Mizune (fusión 3 cuerpos).webp"
+      ]
+    },
+    {
+      "id": "av_387e528ee0644982b707752687d9f3f6",
+      "path": "NetflixStyle/Soul Eater/Mizune (fusión 5 cuerpos).webp",
+      "sha": "1cff93a0e2a2b3c5c00d741351c7873fe974bb1c",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Mizune (fusión 5 cuerpos).webp"
+      ]
+    },
+    {
+      "id": "av_871a1ea16e544cf3b8c9d278e1dc27ba",
+      "path": "NetflixStyle/Soul Eater/Ox Ford.webp",
+      "sha": "c4fe06c6d75b7d7d0ca5f7e36328579f96c96801",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Ox Ford.webp"
+      ]
+    },
+    {
+      "id": "av_7efaf5d90bfa4e9bae9f79d55ca5d6a5",
+      "path": "NetflixStyle/Soul Eater/Patricia Thompson.webp",
+      "sha": "88dfe3a3a7f59e6947f6c879857773cac9b00615",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Patricia Thompson.webp"
+      ]
+    },
+    {
+      "id": "av_43bbf6f0f629417b80df91376afa0897",
+      "path": "NetflixStyle/Soul Eater/Shinigami.webp",
+      "sha": "fe1b36a9f60fa6ba6caa326fda9727c0d00130c3",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Shinigami.webp"
+      ]
+    },
+    {
+      "id": "av_85774768db074a228beea87a5b72503b",
+      "path": "NetflixStyle/Soul Eater/Sid Barrett (1).webp",
+      "sha": "2fe79d3d9ac399cdb33e446f3eb40ecc18bfd2a7",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Sid Barrett (1).webp"
+      ]
+    },
+    {
+      "id": "av_1d9a538c886b4c07a06bfa60ec9bb488",
+      "path": "NetflixStyle/Soul Eater/Sid Barrett (2).webp",
+      "sha": "3f92dbf467775c1a8b5532e5d8d2852e6dd6ff6a",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Sid Barrett (2).webp"
+      ]
+    },
+    {
+      "id": "av_e7ec1f410d1d456a9487962f335129b6",
+      "path": "NetflixStyle/Soul Eater/Soul Evans (1).webp",
+      "sha": "b98b139bbee58c7cfd3f1d55097be904a7d24599",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Soul Evans (1).webp"
+      ]
+    },
+    {
+      "id": "av_2050ee0eef0f45c1874093db5f958a94",
+      "path": "NetflixStyle/Soul Eater/Soul Evans (2).webp",
+      "sha": "6c168a20ce1545488473f6cc9741c2fd846c61bb",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Soul Evans (2).webp"
+      ]
+    },
+    {
+      "id": "av_00688d2eb4e149af979dde50328056e5",
+      "path": "NetflixStyle/Soul Eater/Spirit Albarn.webp",
+      "sha": "6b16ed7095002edb348c6ea459cb3abd6fb9a12f",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Spirit Albarn.webp"
+      ]
+    },
+    {
+      "id": "av_0f9d5f17fb2a436e974bf9aadbcaad3d",
+      "path": "NetflixStyle/Soul Eater/Tsubaki.webp",
+      "sha": "a86387f8f80ae0a5b15615df14c5ee1c140f7fc0",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Soul Eater/Tsubaki.webp"
+      ]
+    },
+    {
+      "id": "av_aac1573be3e6464a99d184e2c3776eac",
+      "path": "NetflixStyle/X-Men 97/Black Widow.webp",
+      "sha": "d57325c88867def137f1ae122854e8289ce04452",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Black Widow.webp"
+      ]
+    },
+    {
+      "id": "av_7478126ee6eb43a680f68a8a1d0d4be0",
+      "path": "NetflixStyle/X-Men 97/Cyclops3.webp",
+      "sha": "6942bd57b55dfdd090add4bbc03fdb2d2b5852f3",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Cyclops3.webp"
+      ]
+    },
+    {
+      "id": "av_01c9d7d2d4a24a4db4d9f479581779ba",
+      "path": "NetflixStyle/X-Men 97/Danger.webp",
+      "sha": "f135aec67ef6666cffaedb96291d3041b1af382d",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Danger.webp"
+      ]
+    },
+    {
+      "id": "av_cc6ab1c85a1e45af8bb7ab248a3d94b7",
+      "path": "NetflixStyle/X-Men 97/Deadpool.webp",
+      "sha": "f8c46b5853aedd12e0bcb55b9b9c8169eb9565ee",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Deadpool.webp"
+      ]
+    },
+    {
+      "id": "av_8fe7acf075284dbea08387214f51e0e1",
+      "path": "NetflixStyle/X-Men 97/Dr. Octopus.webp",
+      "sha": "c51b4526f8ba3792bdebd571a65318ed33b8cd45",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Dr. Octopus.webp"
+      ]
+    },
+    {
+      "id": "av_b7e3a54c388b4702b5bc9b28b6cce6a2",
+      "path": "NetflixStyle/X-Men 97/Hulk.webp",
+      "sha": "232ab94d0bf7c946fdfec7b5f611f5bb38d22d90",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Hulk.webp"
+      ]
+    },
+    {
+      "id": "av_b0085dfe47cd41f783a6de351b2a90fe",
+      "path": "NetflixStyle/X-Men 97/Morph3.webp",
+      "sha": "5b26d60c02a1062dc842370d5939788be50dc34d",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Morph3.webp"
+      ]
+    },
+    {
+      "id": "av_241efef7d2dc47d0b343955fa2a60b51",
+      "path": "NetflixStyle/X-Men 97/Phoenix3.webp",
+      "sha": "d2d4b517deac69d70727d23270226bf451c3f054",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Phoenix3.webp"
+      ]
+    },
+    {
+      "id": "av_4ac0275d545d417c9b2392f20073cd68",
+      "path": "NetflixStyle/X-Men 97/Storm3.webp",
+      "sha": "9afa38ed4e42df9daa41abc30b1754358de9b706",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Storm3.webp"
+      ]
+    },
+    {
+      "id": "av_00dfe35ba78e42ea9ecbe9c20edae925",
+      "path": "NetflixStyle/X-Men 97/Sunspot2.webp",
+      "sha": "109c059b08b7f33ada135e0721ccbbeb2054e313",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Sunspot2.webp"
+      ]
+    },
+    {
+      "id": "av_6fcfb4250a8b4d099095979bc47269f1",
+      "path": "NetflixStyle/X-Men 97/The Thing.webp",
+      "sha": "4c19be20ab90bf67b87bef2e19fa6035955f6d7e",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/The Thing.webp"
+      ]
+    },
+    {
+      "id": "av_748a9492bdad45c9b78833beb80bfe25",
+      "path": "NetflixStyle/X-Men 97/Thor.webp",
+      "sha": "233a0a179e68d1f5843a9c935735361c265e79fa",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Thor.webp"
+      ]
+    },
+    {
+      "id": "av_68700d77a1dc479cb2c1491d7009fdcd",
+      "path": "NetflixStyle/X-Men 97/Wolverine2.webp",
+      "sha": "d11cd0033693aad54afd46b62ceceec19382abcd",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Wolverine2.webp"
+      ]
+    },
+    {
+      "id": "av_ddd8fb7465f24d3fa03ebbe556c8a2ff",
+      "path": "NetflixStyle/X-Men 97/Wolverine4.webp",
+      "sha": "70c07e7b4f6017771dd5f6b09144f051bea8f91c",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/Wolverine4.webp"
+      ]
+    },
+    {
+      "id": "av_dcb932c6a8684759b98f02ac158f18dd",
+      "path": "NetflixStyle/X-Men 97/X-men97_Archangel.webp",
+      "sha": "ea35ddb8918d5e6a8287357ca89cc7a1c7bf384f",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Archangel.webp"
+      ]
+    },
+    {
+      "id": "av_120ad4e95a4140b18b943d5b3774fa96",
+      "path": "NetflixStyle/X-Men 97/X-men97_Banshee.webp",
+      "sha": "ccb2c0c34b095ef635926328f1dd3dda22569dff",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Banshee.webp"
+      ]
+    },
+    {
+      "id": "av_1ea87183cefc4035b230a17d3d06667c",
+      "path": "NetflixStyle/X-Men 97/X-men97_Bastion.webp",
+      "sha": "9eafb7fa2f7a16094c15051c0550de81b8c91ed8",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Bastion.webp"
+      ]
+    },
+    {
+      "id": "av_d39295f4e4114df482448e14b5cac15f",
+      "path": "NetflixStyle/X-Men 97/X-men97_Beast.webp",
+      "sha": "913b80978aa8b4d38d1f5bccd7e2dc24a7c43dd5",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Beast.webp"
+      ]
+    },
+    {
+      "id": "av_5085d34da1fd46cdb7357819d1e0cb8a",
+      "path": "NetflixStyle/X-Men 97/X-men97_Bishop.webp",
+      "sha": "9c70ffd60edba0f3a75248b5c4ebc8f0e3a6e74b",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Bishop.webp"
+      ]
+    },
+    {
+      "id": "av_5aa6b85b7b6849fc9de2555305f2911d",
+      "path": "NetflixStyle/X-Men 97/X-men97_Blob.webp",
+      "sha": "35935e7fcbaf5a157dfa6e34b5c190534c3eaf3d",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Blob.webp"
+      ]
+    },
+    {
+      "id": "av_4c4cb3cdb63140fcb486f0b746e55e94",
+      "path": "NetflixStyle/X-Men 97/X-men97_Cable.webp",
+      "sha": "805320d0d87bb27a6738c8b03b4862b04b50e2bd",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Cable.webp"
+      ]
+    },
+    {
+      "id": "av_90f49732704143cca59cecfd85ef34de",
+      "path": "NetflixStyle/X-Men 97/X-men97_CaptainAmerica.webp",
+      "sha": "3071bedfe2e0af2905fd4183abe53eb678eade8e",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_CaptainAmerica.webp"
+      ]
+    },
+    {
+      "id": "av_3c7f57eb1b714593bbcee73db8be33c0",
+      "path": "NetflixStyle/X-Men 97/X-men97_Colossus.webp",
+      "sha": "d4ef9a2952b36890f7d64b41a227fdbb72704dca",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Colossus.webp"
+      ]
+    },
+    {
+      "id": "av_58a443556e994c55ac6955ce37a17de3",
+      "path": "NetflixStyle/X-Men 97/X-men97_Cyclops1.webp",
+      "sha": "f64dfecf4ec7d01ab70039f791cc7dc749d20511",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Cyclops1.webp"
+      ]
+    },
+    {
+      "id": "av_21257418042e4a5a9d4abd53f9098169",
+      "path": "NetflixStyle/X-Men 97/X-men97_Cyclops2.webp",
+      "sha": "5924c711cda86efe69238f29926c4327c82726ae",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Cyclops2.webp"
+      ]
+    },
+    {
+      "id": "av_f70c8b0e17fc46ada46ca29dcc5db44e",
+      "path": "NetflixStyle/X-Men 97/X-men97_Dazzler.webp",
+      "sha": "52d776df84f5593c52be48be5f08f5255fcb4a34",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Dazzler.webp"
+      ]
+    },
+    {
+      "id": "av_3c9b8768031d4944a79c47fe32ba6472",
+      "path": "NetflixStyle/X-Men 97/X-men97_Deathbird.webp",
+      "sha": "ac58e17cb64a334c33985ae0a22d369d0a860ae1",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Deathbird.webp"
+      ]
+    },
+    {
+      "id": "av_e45aec9a6fef4cc0bad20c64ff61a7cc",
+      "path": "NetflixStyle/X-Men 97/X-men97_EmmaFrost.webp",
+      "sha": "014bb4833270309f64b806c224f3bb952a104bc6",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_EmmaFrost.webp"
+      ]
+    },
+    {
+      "id": "av_1bfa8fa5aca946de9805c3c200d3d5b6",
+      "path": "NetflixStyle/X-Men 97/X-men97_Forge.webp",
+      "sha": "3ff71c4e95b79460c419f0630cf2d1d80cf509ee",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Forge.webp"
+      ]
+    },
+    {
+      "id": "av_229e835d81184e3b85ae362b634e9de6",
+      "path": "NetflixStyle/X-Men 97/X-men97_Gambit.webp",
+      "sha": "dfe6cb92b3f275431722b7d1092273922733b121",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Gambit.webp"
+      ]
+    },
+    {
+      "id": "av_34b791db95e64324aee60a5a9218e7b6",
+      "path": "NetflixStyle/X-Men 97/X-men97_GoblinQueen.webp",
+      "sha": "5e1a02bb8bec733176cb4e9e3b8608408b086d68",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_GoblinQueen.webp"
+      ]
+    },
+    {
+      "id": "av_acbe350d352e4e97ad9860f84288e6b6",
+      "path": "NetflixStyle/X-Men 97/X-men97_Jubilee.webp",
+      "sha": "7ac327dd25df59784f29e7ee3c611611904d4bc7",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Jubilee.webp"
+      ]
+    },
+    {
+      "id": "av_c82169dc7cb24da1ac26482770da6776",
+      "path": "NetflixStyle/X-Men 97/X-men97_Juggernaut.webp",
+      "sha": "e76e5a5b998111f6f5ecaae727b775bd03e43f88",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Juggernaut.webp"
+      ]
+    },
+    {
+      "id": "av_a16af12f827c49e79139b7d9b4abe15b",
+      "path": "NetflixStyle/X-Men 97/X-men97_LadyDeathstrike.webp",
+      "sha": "53d225f26627ba8cc93ebb7c86977e0d234bafb7",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_LadyDeathstrike.webp"
+      ]
+    },
+    {
+      "id": "av_bc6e65fc74034398a99c4111ba1e7381",
+      "path": "NetflixStyle/X-Men 97/X-men97_LilandraNeramani.webp",
+      "sha": "e4217b5c2f99b723d47e76de172f1d4115365ed7",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_LilandraNeramani.webp"
+      ]
+    },
+    {
+      "id": "av_7ff729fac3934a73a7e7c042762a00cf",
+      "path": "NetflixStyle/X-Men 97/X-men97_Magneto1.webp",
+      "sha": "f91310cd0ecfd9dc8ae27f412eda8ba9b11b5b8d",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Magneto1.webp"
+      ]
+    },
+    {
+      "id": "av_48faf9e1a9b7479aa1f908dcdae898ca",
+      "path": "NetflixStyle/X-Men 97/X-men97_Magneto2.webp",
+      "sha": "297c3f4871acb0237f7db492278568e6cee4dc34",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Magneto2.webp"
+      ]
+    },
+    {
+      "id": "av_3a61d4854f6d446e985af9c382cdb064",
+      "path": "NetflixStyle/X-Men 97/X-men97_MaryJane.webp",
+      "sha": "547bf5c37d4880690e4d7dbcb14971eccd1cf112",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_MaryJane.webp"
+      ]
+    },
+    {
+      "id": "av_efcaa7061f24433583200b507b29e590",
+      "path": "NetflixStyle/X-Men 97/X-men97_Mojo.webp",
+      "sha": "2e578805055ca08f5b6ce218bfc7e36c963cabba",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Mojo.webp"
+      ]
+    },
+    {
+      "id": "av_316904e44ad84484821e9e84503ee85c",
+      "path": "NetflixStyle/X-Men 97/X-men97_Morph1.webp",
+      "sha": "1690058c2c246c308b0310c32f14c1f6402ddd12",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Morph1.webp"
+      ]
+    },
+    {
+      "id": "av_0dce1476f62e49e7a435e0e59115c901",
+      "path": "NetflixStyle/X-Men 97/X-men97_Morph2.webp",
+      "sha": "bca59c9c8cc2a8abfafefb5d4a34fadb6391eec6",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Morph2.webp"
+      ]
+    },
+    {
+      "id": "av_cc4176953b454c9fb4a095ca4f5becec",
+      "path": "NetflixStyle/X-Men 97/X-men97_MrSinister.webp",
+      "sha": "d05952a86e32dfb66f8fb2f10ac2e17292370885",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_MrSinister.webp"
+      ]
+    },
+    {
+      "id": "av_3dc61465ca7549228f3790e28813ddff",
+      "path": "NetflixStyle/X-Men 97/X-men97_NathanSummers.webp",
+      "sha": "6a740f3ef8a73dec5dc64479b2c1054d1519ee00",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_NathanSummers.webp"
+      ]
+    },
+    {
+      "id": "av_70ebdba486d04827bfddf71adcb8ff43",
+      "path": "NetflixStyle/X-Men 97/X-men97_Nightcrawler.webp",
+      "sha": "1d4ba604328a1810edb9aa9b2cf0ef08359a699d",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Nightcrawler.webp"
+      ]
+    },
+    {
+      "id": "av_3b6a1816d9884c2c97585eddb7766052",
+      "path": "NetflixStyle/X-Men 97/X-men97_OmegaRed.webp",
+      "sha": "eb56b0763964ce3560fce26973f856d252f1d240",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_OmegaRed.webp"
+      ]
+    },
+    {
+      "id": "av_a1e425be34d843f4abe070d64f999f39",
+      "path": "NetflixStyle/X-Men 97/X-men97_Phoenix.webp",
+      "sha": "cd1eff8d616ebc36b4455c775e8ebf76f7dc8b4c",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Phoenix.webp"
+      ]
+    },
+    {
+      "id": "av_ac0076b30c134f54bd317a61b92e4d1e",
+      "path": "NetflixStyle/X-Men 97/X-men97_Phoenix2.webp",
+      "sha": "647f67fa1f87709a2259a027997fb289968e5aba",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Phoenix2.webp"
+      ]
+    },
+    {
+      "id": "av_91c9a851033742ada01e33c4bb8c324e",
+      "path": "NetflixStyle/X-Men 97/X-men97_Psylocke.webp",
+      "sha": "cd04f8cc87e8b290dfb79751845704b7fcd5a68b",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Psylocke.webp"
+      ]
+    },
+    {
+      "id": "av_487f1d59828e464ba1e91978d35d0ecd",
+      "path": "NetflixStyle/X-Men 97/X-men97_Quicksilver.webp",
+      "sha": "7e234f8966aa4a2e6baf0883d053513c1bda0d0a",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Quicksilver.webp"
+      ]
+    },
+    {
+      "id": "av_0814a439a7a647f4a9104791e91dead4",
+      "path": "NetflixStyle/X-Men 97/X-men97_Rogue1.webp",
+      "sha": "4cee738229d2dd229dd177d470dcb3a4d221fd03",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Rogue1.webp"
+      ]
+    },
+    {
+      "id": "av_fe8134e3118c44fab3ad423fa3d719a3",
+      "path": "NetflixStyle/X-Men 97/X-men97_Rogue2.webp",
+      "sha": "18d65d2c085df7706b53df7247fad9770d417106",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Rogue2.webp"
+      ]
+    },
+    {
+      "id": "av_0d4ba68294844592975ef68db1370852",
+      "path": "NetflixStyle/X-Men 97/X-men97_Sentinel.webp",
+      "sha": "cfac009d354915bf01639d75ef940fb74587688f",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Sentinel.webp"
+      ]
+    },
+    {
+      "id": "av_9dfb73c6a01946b3bf1f88d72d468222",
+      "path": "NetflixStyle/X-Men 97/X-men97_SilverSamurai.webp",
+      "sha": "473ca04573f495fc03869c636feaf3c1f6ffcf16",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_SilverSamurai.webp"
+      ]
+    },
+    {
+      "id": "av_f9fd1ab7a30f4ec9a4f6fc6d17df8180",
+      "path": "NetflixStyle/X-Men 97/X-men97_Spider-Man1.webp",
+      "sha": "ecb9093dd6e3beed126470aac191870d94c75cb4",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Spider-Man1.webp"
+      ]
+    },
+    {
+      "id": "av_448f8fe7c00744daa796b99120446b7e",
+      "path": "NetflixStyle/X-Men 97/X-men97_Spider-Man2.webp",
+      "sha": "90aa91219044be39a1056da30b7602c9eadfc0e8",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Spider-Man2.webp"
+      ]
+    },
+    {
+      "id": "av_76719464c9f142a68d22c570cb22c873",
+      "path": "NetflixStyle/X-Men 97/X-men97_Spiral.webp",
+      "sha": "c538f09a085ff4a1eb117b6b809b3009f073309a",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Spiral.webp"
+      ]
+    },
+    {
+      "id": "av_6322eb8c36fe461b93e61c516ecc6bff",
+      "path": "NetflixStyle/X-Men 97/X-men97_Storm1.webp",
+      "sha": "788f76d9dd86863412fa3211ad0d21a1d3bd464f",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Storm1.webp"
+      ]
+    },
+    {
+      "id": "av_8c065bf599d04104a5f589ecb673bc9c",
+      "path": "NetflixStyle/X-Men 97/X-men97_Storm2.webp",
+      "sha": "db1f52931ea3dce75896ca70fa67fae30845ac08",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Storm2.webp"
+      ]
+    },
+    {
+      "id": "av_bd4f7ec188ea4c65b191ba06d2a6ddd7",
+      "path": "NetflixStyle/X-Men 97/X-men97_Sunspot.webp",
+      "sha": "5408a4088a763ea3ebc3d5fa819657533d84bf73",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Sunspot.webp"
+      ]
+    },
+    {
+      "id": "av_8ebabea0608044e6be98169e6f4f8d1a",
+      "path": "NetflixStyle/X-Men 97/X-men97_Wolverine1.webp",
+      "sha": "271b580b132e3fe21ae86a190faaa3b2c3bd6a4f",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Wolverine1.webp"
+      ]
+    },
+    {
+      "id": "av_0066aec87be342b4919381b615a4f7c5",
+      "path": "NetflixStyle/X-Men 97/X-men97_Wolverine3.webp",
+      "sha": "7f687c0316541e91700e2d4cf5371fcd2f75cdb8",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_Wolverine3.webp"
+      ]
+    },
+    {
+      "id": "av_b30892e8a90b44be8dffa7aa3e18cef9",
+      "path": "NetflixStyle/X-Men 97/X-men97_X-cutioner.webp",
+      "sha": "12d49ec52485bc0fa0c3466d6ec837da8c5e0e0a",
+      "active": true,
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/X-Men 97/X-men97_X-cutioner.webp"
+      ]
+    }
+  ]
+}

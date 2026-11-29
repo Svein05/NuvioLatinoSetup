@@ -49,15 +49,16 @@ it.each([`../assets/profile_icons/${key}`, `https://raw.githubusercontent.com/sy
   expect(normalizeAvatarStorageKey(path)).toBe(key);
 });
 
-it('coalesces concurrent votes, marks only confirmed results and invalidates the ranking cache', async () => {
+it('coalesces concurrent votes and lets the server deduplicate stable identities after confirmation', async () => {
   const f = fixture();
   await f.ranking.top();
   const first = f.ranking.record(`../assets/profile_icons/${key}`, { accessToken: 'synthetic-token' });
   expect(f.ranking.record(key, { accessToken: 'synthetic-token' })).toBe(first);
   expect(await first).toMatchObject({ status: 'recorded' });
-  expect(await f.ranking.record(key, { accessToken: 'synthetic-token' })).toEqual({ status: 'duplicate' });
-  expect(f.client.record).toHaveBeenCalledTimes(1);
-  expect(f.session.getItem(`nuvio_avatar_voted_${key}`)).toBe('true');
+  f.client.record.mockResolvedValueOnce({ status: 'duplicate', score: 5 });
+  expect(await f.ranking.record(key, { accessToken: 'synthetic-token' })).toEqual({ status: 'duplicate', score: 5 });
+  expect(f.client.record).toHaveBeenCalledTimes(2);
+  expect(f.session.getItem(`nuvio_avatar_voted_${key}`)).toBeNull();
   expect(f.local.getItem('nuvio_avatar_ranks_cached_top')).toBeNull();
 });
 
@@ -76,14 +77,30 @@ it('does not request a vote without an authenticated session or a canonical key'
   expect(f.client.record).not.toHaveBeenCalled();
 });
 
-it('works in memory with blocked storage and avoids a repeated confirmed vote', async () => {
+it('works with blocked storage and keeps the server authoritative for deduplication', async () => {
   const blocked = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }, removeItem() { throw new Error('blocked'); } };
   const store = createAvatarRankingStore({ local: blocked, session: blocked, reportWarning: vi.fn() });
   const client = { record: vi.fn().mockResolvedValue({ status: 'recorded', score: 4 }) };
   const ranking = createAvatarRanking({ store, client });
   await ranking.record(key, { accessToken: 'synthetic-token' });
-  expect(await ranking.record(key, { accessToken: 'synthetic-token' })).toEqual({ status: 'duplicate' });
-  expect(client.record).toHaveBeenCalledTimes(1);
+  client.record.mockResolvedValueOnce({ status: 'duplicate', score: 4 });
+  expect(await ranking.record(key, { accessToken: 'synthetic-token' })).toEqual({ status: 'duplicate', score: 4 });
+  expect(client.record).toHaveBeenCalledTimes(2);
+});
+
+it('does not let an old session path flag suppress a new identity reusing the filename', async () => {
+  const f = fixture();
+  f.session.setItem(`nuvio_avatar_voted_${key}`, 'true');
+  expect(await f.ranking.record(key, { accessToken: 'synthetic-token' })).toMatchObject({ status: 'recorded' });
+  expect(f.client.record).toHaveBeenCalledTimes(1);
+});
+
+it('accepts colon-containing folders and encoded names without allowing encoded path separators', () => {
+  const key = 'NetflixStyle/Los 4 Fantasticos: Primeros Pasos/Mujer Invisible.webp';
+  expect(normalizeAvatarStorageKey('../assets/profile_icons/' + key.split('/').map(encodeURIComponent).join('/'))).toBe(key);
+  for (const value of ['Style/Title/Hero%2Fescape.webp', 'Style/Title/Hero%5Cescape.webp', 'Style/%2e%2e/Hero.webp']) {
+    expect(normalizeAvatarStorageKey(value)).toBe('');
+  }
 });
 
 it('propagates read cancellation without writing a late result', async () => {

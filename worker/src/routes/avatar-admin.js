@@ -5,6 +5,7 @@ import { syncGitHub, readHead } from '../avatar-sync/github.js';
 import { syncStub } from '../avatar-sync/service.js';
 import { avatarActivity } from '../avatar-sync/activity.js';
 import { publicMetadataRoute } from './public-metadata.js';
+import { identityMigrationAdmin } from '../avatar-identities/admin.js';
 
 async function repositoryInfo(repository, token, fetchImpl) {
   try {
@@ -24,6 +25,10 @@ export async function avatarAdminRoute(request, env, fetchImpl) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new WorkerError('Cuerpo inválido.');
   const role = sharedAccess(payload.password, payload.email, env);
   if (!role) throw new WorkerError('Credenciales de colaborador no válidas.', 401);
+  if (['ranking-migration-preview', 'ranking-migration-apply'].includes(payload.action)) {
+    if (role !== 'admin') throw new WorkerError('Esta acción requiere administración.', 403);
+    return identityMigrationAdmin(payload, env, fetchImpl);
+  }
   if (payload.action === 'catalog') {
     const response = await publicMetadataRoute(new Request(request.url), env, {
       kind: 'catalog', fetchImpl, now: Date.now, force: true,

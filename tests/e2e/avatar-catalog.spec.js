@@ -24,6 +24,7 @@ test('most-used avatars remain style-filtered, preserve scores and fill unranked
     if (url.pathname === '/api/avatars/usage') votes.push(request.postDataJSON());
   } });
   await page.locator('.account-nav-btn[data-section="avatars"]').click();
+  await expect(page.locator('#sectionPane-avatars')).toHaveJSProperty('inert', false);
   const top = page.locator('#blockMostUsedAvatars');
   for (const [style, count, score] of [['NetflixStyle', 3, '9'], ['MangaStyle', 1, '8'], ['IconsStyle', 1, '0']]) {
     await page.locator(`[data-style-id="${style}"]`).click();
@@ -63,6 +64,7 @@ for (const blockedCache of [false, true]) {
       },
     });
     await page.locator('.account-nav-btn[data-section="avatars"]').click();
+    await expect(page.locator('#sectionPane-avatars')).toHaveJSProperty('inert', false);
     const cards = page.locator('#avatarsCatalogContainer .netflix-avatar-card');
     await page.locator('#inputAvatarSearch').fill('naruto');
     await expect(cards).toHaveCount(2);

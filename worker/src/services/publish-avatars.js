@@ -1,5 +1,6 @@
 import { WorkerError } from '../middleware/http.js';
 import { createPathReader } from '../avatar-sync/path-tree.js';
+import { identityTreeEntry } from '../avatar-identities/publication.js';
 
 function blobEntry(path, sha) { return { path, mode: '100644', type: 'blob', sha }; }
 
@@ -68,7 +69,8 @@ export async function publishAvatars(batch, client, lifecycle = {}) {
   const baseTree = requireSha(commit.tree?.sha);
   const read = await validateSourcePaths(batch, client, baseTree);
   const entries = await treeEntries(batch, client, read);
-  const tree = await client.request('git/trees', { method: 'POST', body: { base_tree: baseTree, tree: entries } });
+  const identity = await identityTreeEntry({ batch, client, read, entries, required: lifecycle.requireIdentities === true });
+  const tree = await client.request('git/trees', { method: 'POST', body: { base_tree: baseTree, tree: identity ? [...entries, identity] : entries } });
   const message = batch.customCommitMessage || `feat(avatars): save modder changes (${entries.length} files staged)`;
   const created = await client.request('git/commits', { method: 'POST', body: {
     message: message + (batch.skipCi ? ' [skip ci]' : ''), tree: requireSha(tree.sha), parents: [parent],

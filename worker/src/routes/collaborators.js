@@ -6,6 +6,7 @@ import { createGitHubClient } from '../integrations/github.js';
 import { invalidatePublicCatalog } from './public-metadata.js';
 import { assertSyncSource, pendingSync, syncStub } from '../avatar-sync/service.js';
 import { syncEnabled } from '../avatar-sync/config.js';
+import { invalidateIdentityCache, stableIdentitiesEnabled } from '../avatar-identities/source.js';
 
 export async function collaboratorRoute(request, env, { publish, fetchImpl }) {
   if (request.method !== 'POST') return json({ error: 'Método no permitido.' }, 405);
@@ -25,8 +26,9 @@ export async function collaboratorRoute(request, env, { publish, fetchImpl }) {
     },
       confirmed: revision => queue.confirmed(revision), rejected: revision => queue.rejected(revision) };
   }
+  lifecycle.requireIdentities = stableIdentitiesEnabled(env);
   const result = await publishAvatars(batch, createGitHubClient(env, fetchImpl), lifecycle);
-  try { await invalidatePublicCatalog(env); }
+  try { await Promise.all([invalidatePublicCatalog(env), invalidateIdentityCache(env)]); }
   catch { console.warn('Catalog cache invalidation failed after a confirmed publication.'); }
   return json(syncEnabled(env) ? { ...result, sync: pendingSync(env) } : result);
 }

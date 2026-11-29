@@ -2,7 +2,7 @@ import { WorkerError } from '../middleware/http.js';
 import { identityHash } from '../shared/identity-hash.js';
 
 export function avatarRankingKey(value) {
-  if (typeof value !== 'string' || value.length > 512 || /[<>\\:?#]/.test(value)
+  if (typeof value !== 'string' || value.length > 512 || /[<>\\?#]/.test(value)
     || [...value].some(character => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127)) throw new WorkerError('Avatar inválido.');
   const parts = value.split('/');
   if (![2, 3].includes(parts.length) || parts.some(part => !part.trim() || part === '.' || part === '..' || part.startsWith('.'))
