@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceRevision": "13e4be571caafa3c7d6d94be66761d18f325ae35",
+  "sourceRevision": "35eeb8c788f9acfdbf399f4b7beb926bc6f69d22",
   "avatars": [
     {
       "id": "av_5ebc8df2a788422ab1d2d5dc07bcce4c",
@@ -645,6 +645,106 @@
       ]
     },
     {
+      "id": "av_79151df0ee5f47f3ae9dcbaa236e9fed",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Doraemon1.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Doraemon1.webp",
+      "sha": "c9c449a40493655a11079692648019c0d723e3de",
+      "active": true
+    },
+    {
+      "id": "av_30705d74d6ba4ddbb0c96b76f656f88a",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Doraemon2.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Doraemon2.webp",
+      "sha": "a3dad64e909a05232d1a2ddfa22426db5f5fa756",
+      "active": true
+    },
+    {
+      "id": "av_b28040cfb9874b8ca0a87d491e49df19",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Goda1.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Goda1.webp",
+      "sha": "339cf642ba5f086de79302c95c6479bbe55894b6",
+      "active": true
+    },
+    {
+      "id": "av_9211ed3721424374bc6cd040f1fad214",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Goda2.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Goda2.webp",
+      "sha": "f1d68bb03afa493745d5359eea2e9d727b41c197",
+      "active": true
+    },
+    {
+      "id": "av_76354aff33c841009bf42351b66e1a0e",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Nobita1.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Nobita1.webp",
+      "sha": "94bbca0af2fb8c6b11412e22388db471bdf6e742",
+      "active": true
+    },
+    {
+      "id": "av_58fb2d4326e54897bde99a952842b2c6",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Nobita2.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Nobita2.webp",
+      "sha": "329ba89204ec8748fcaebad943a1e0345341d288",
+      "active": true
+    },
+    {
+      "id": "av_18b40f8811e14b3e90540477f4dd671c",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Shizuka1.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Shizuka1.webp",
+      "sha": "3d628f2933f5ae7f4848ae712b79ced151658263",
+      "active": true
+    },
+    {
+      "id": "av_4b9969b25dc140f8b7f4f385c016fb64",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Shizuka2.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Shizuka2.webp",
+      "sha": "e29c51c60bf9d48200352c5d43221b51bf432421",
+      "active": true
+    },
+    {
+      "id": "av_2cbc7a39c5c244b192e4135611bec21b",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Suneo1.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Suneo1.webp",
+      "sha": "a3ae1b6326da9ce0455e4cf85f20623bca4a627a",
+      "active": true
+    },
+    {
+      "id": "av_a2ce104f34354c13a206177e5abf104f",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Doraemon/Suneo2.webp"
+      ],
+      "path": "NetflixStyle/Doraemon/Suneo2.webp",
+      "sha": "fd8692ba53bc3214aa2295be99a316cead691231",
+      "active": true
+    },
+    {
       "id": "av_9d7b9945de614c6ba317029f636cae22",
       "path": "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/H.E.R.B.I.E..webp",
       "sha": "695169ad6d7cef6e1c76dacd11b6c22197a1402e",
@@ -688,6 +788,16 @@
         "NetflixStyle/4 Fantasticos: Primeros Pasos/La Mole.webp",
         "NetflixStyle/4 Fantasticos/La Mole.webp"
       ]
+    },
+    {
+      "id": "av_19c035b5fabf4ed7813cdd064712b6c9",
+      "aliases": [],
+      "legacyPaths": [
+        "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/Mujer Invisible.webp"
+      ],
+      "path": "NetflixStyle/Los 4 Fantasticos: Primeros Pasos/Mujer Invisible.webp",
+      "sha": "45819ff1d064f5d5c58ed4e2366aa0463be0cda3",
+      "active": true
     },
     {
       "id": "av_6daaccfd8fc2408e96ec31bc1989102b",
