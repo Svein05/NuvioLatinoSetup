@@ -21,7 +21,7 @@ export function prepareStremioMetadata(state) {
     const catalog = compiled.get(`${item.type}:${item.id}`);
     if (!catalog) throw new Error('Uno de los catálogos seleccionados ya no está disponible.');
     const name = state.stremio.names?.[`${item.type}:${item.id}`];
-    return { ...catalog, ...(name ? { name } : {}), showInHome: true };
+    return { ...catalog, ...(name ? { name } : {}), enabled: true, showInHome: true };
   });
   return applyConnectionCredentials(payload, state.connections);
 }

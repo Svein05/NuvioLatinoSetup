@@ -4,8 +4,18 @@ import { stremioAddonSnapshot, matchesStremioInstallation, orderStremioDescripto
 
 function verifyCatalogs(manifest, catalogs) {
   if (!manifest?.id || !Array.isArray(manifest.catalogs)) throw new Error('No se pudo verificar el manifiesto de AIOMetadata. No se modificó Stremio.');
-  const keys = new Set(manifest.catalogs.map(item => `${item.type}:${item.id}`));
-  if (catalogs.some(item => !keys.has(`${item.type}:${item.id}`))) throw new Error('El addon no contiene todos los catálogos seleccionados. Revisa tu selección.');
+  const keys = new Set(manifest.catalogs.filter(item => typeof item?.id === 'string' && typeof item.type === 'string')
+    .map(item => `${item.type}:${item.id}`));
+  const missing = catalogs.filter(item => {
+    const type = item.displayType || item.type;
+    // AIOMetadata createCatalog adds the original media type when displayType is set.
+    return !keys.has(`${type}:${item.id}`) && !(item.displayType && keys.has(`${type}:${item.id}_${item.type}`));
+  });
+  if (missing.length) {
+    const label = item => `${item.name || item.id} (${({ movie: 'Películas', series: 'Series' })[item.type] || item.type})`;
+    const names = missing.slice(0, 3).map(item => label(item).slice(0, 140)).join(', ');
+    throw new Error(`AIOMetadata no incluyó estos catálogos: ${names}${missing.length > 3 ? '…' : ''}. Revisa tu selección. Tu cuenta de Stremio no se modificó.`);
+  }
 }
 
 async function metadataDescriptor(state, services) {
