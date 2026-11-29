@@ -29,16 +29,15 @@ async function readRanking(redis, source, environment, limit) {
   return json({ ...resolvedRanking(ranks, source.registry, limit), environment });
 }
 
-async function recordUsage(request, env, fetchImpl, { redis, source, environment }) {
+async function recordUsage(request, env, fetchImpl, environment) {
   const payload = await readJson(request, 2048);
   if (!payload || typeof payload !== 'object' || Array.isArray(payload) || Object.keys(payload).some(key => key !== 'key')) throw new WorkerError('Cuerpo de uso inválido.');
   const key = avatarRankingKey(payload.key);
   const user = await authenticatedNuvioUser(request, env, fetchImpl);
-  let avatar = identityIndex(source.registry).byPath.get(key);
-  if (!avatar?.active || avatar.path !== key) {
-    source = await readIdentitySource(env, fetchImpl, { force: true });
-    avatar = identityIndex(source.registry).byPath.get(key);
-  }
+  const redis = avatarRedis(env, fetchImpl);
+  // A confirmed profile write is rare: resolve the current source to reject recently retired IDs.
+  const source = await readIdentitySource(env, fetchImpl, { force: true });
+  const avatar = identityIndex(source.registry).byPath.get(key);
   if (!avatar?.active) throw new WorkerError('El avatar ya no está disponible en el catálogo.', 404);
   const result = confirmedIdentityVote(await redis(await identityVoteCommand(user, avatar, environment), { write: true }), avatar.id);
   return result.status === 'limited' ? json({ error: 'Límite diario de usos alcanzado.' }, 429) : json(result);
@@ -48,7 +47,7 @@ export async function identityRankingRoute(request, env, fetchImpl, environment)
   const url = new URL(request.url), reading = url.pathname.endsWith('/ranking');
   const limit = Number(url.searchParams.get('limit') ?? 8);
   if (reading && (!Number.isInteger(limit) || limit < 1 || limit > 32)) throw new WorkerError('Límite de ranking inválido.');
+  if (!reading) return recordUsage(request, env, fetchImpl, environment);
   const redis = avatarRedis(env, fetchImpl), source = await readIdentitySource(env, fetchImpl);
-  if (reading) return readRanking(redis, source, environment, limit);
-  return recordUsage(request, env, fetchImpl, { redis, source, environment });
+  return readRanking(redis, source, environment, limit);
 }

@@ -51,17 +51,17 @@ end
 for _, path in ipairs(redis.call('HKEYS', KEYS[3])) do if not seen[path] then return {'error', 'legacy_modified'} end end
 for id, amount in pairs(delta) do if not integer((ranks[id] or 0) + amount) then return {'error', 'score'} end end
 if not integer(total) or not integer(legacyTotal) then return {'error', 'score'} end
-if ARGV[3] == 'preview' then return {'preview', tostring(total), tostring(legacyTotal), redis.call('GET', KEYS[6]) or ''} end
+if ARGV[3] == 'preview' then return {'preview', string.format('%.0f', total), string.format('%.0f', legacyTotal), redis.call('GET', KEYS[6]) or ''} end
 if redis.call('EXISTS', KEYS[5]) == 0 then
   redis.call('SET', KEYS[5], cjson.encode({version=2, registry=ARGV[4], createdAt=ARGV[5], legacy=raw, stable=current}), 'NX')
 end
 for id, amount in pairs(delta) do
-  if amount ~= 0 then redis.call('ZINCRBY', KEYS[2], amount, id) end
+  if amount ~= 0 then redis.call('ZINCRBY', KEYS[2], string.format('%.0f', amount), id) end
   if (ranks[id] or 0) + amount == 0 then redis.call('ZREM', KEYS[2], id) end
 end
 for path, id in pairs(owners) do
   redis.call('HSET', KEYS[3], path, imported[path]); redis.call('HSET', KEYS[4], path, id)
 end
 redis.call('SET', KEYS[6], ARGV[4], 'NX')
-return {'completed', tostring(total), tostring(legacyTotal), redis.call('GET', KEYS[6]), redis.call('ZREVRANGE', KEYS[2], 0, -1, 'WITHSCORES')}
+return {'completed', string.format('%.0f', total), string.format('%.0f', legacyTotal), redis.call('GET', KEYS[6]), redis.call('ZREVRANGE', KEYS[2], 0, -1, 'WITHSCORES')}
 `;

@@ -26,6 +26,7 @@
     "autoprefixer": "^10.6.1",
     "eslint": "^10.13.0",
     "espree": "^11.2.0",
+    "fengari": "^0.1.5",
     "globals": "^17.13.0",
     "miniflare": "5.20261127.0-beta",
     "parse5": "^8.1.0",

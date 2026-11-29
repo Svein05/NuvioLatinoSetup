@@ -68,21 +68,25 @@ no migra ni cambia cifras por sí solo. La integración, publicación del regist
 despliegue y activación requieren las autorizaciones aplicables.
 
 1. Obtener la revisión actual de `main` y reconciliar el registro con sus imágenes,
-   preservando cambios de colaboradores. Publicar el registro mediante un merge
-   autorizado, junto con el backend que lo mantiene. No copiar assets antiguos de
-   `develop` sobre los nuevos de `main`.
+   preservando cambios de colaboradores. Prepararlo para revisión sin publicarlo
+   todavía. No copiar assets antiguos de `develop` sobre los nuevos de `main`.
 2. Desplegar el Worker conservando secretos, bindings y datos; mantener `legacy`.
-3. Solicitar `POST /api/avatars/admin` con credenciales existentes de administración,
+   Este backend debe estar activo antes de introducir el registro, para mantener
+   las identidades de cualquier publicación que llegue durante la activación.
+3. Publicar el registro mediante un merge autorizado. Revalidar la revisión del
+   origen antes de confirmar: si otro colaborador publicó imágenes, reconciliar
+   otra vez en lugar de sobrescribir sus cambios.
+4. Solicitar `POST /api/avatars/admin` con credenciales existentes de administración,
    `action: "ranking-migration-preview"` y `environment: "testing"` o `"production"`.
    El servidor comprueba el árbol completo contra el registro y devuelve el total,
    asociaciones pendientes, respaldo de todos los miembros anteriores y `fingerprint`.
    Esta vista previa no escribe Redis. Conservar una copia del respaldo fuera de Redis.
-4. Revisar asociaciones y total. Con el mismo entorno y credenciales, enviar
+5. Revisar asociaciones y total. Con el mismo entorno y credenciales, enviar
    `action: "ranking-migration-apply"`, `confirm: true` y el `fingerprint` revisado.
    Si cambian registro o usos durante la revisión, se exige otra vista previa.
    La operación valida antes de escribir y crea el respaldo antes de importar.
-5. Repetir para el otro entorno y confirmar totales e identidades; no fabricar votos.
-6. Activar `AVATAR_IDENTITIES_MODE=stable` conservando el resto de configuración.
+6. Repetir para el otro entorno y confirmar totales e identidades; no fabricar votos.
+7. Activar `AVATAR_IDENTITIES_MODE=stable` conservando el resto de configuración.
    Verificar el ranking de ambos entornos y que sus totales coincidan con la base
    migrada más usos nuevos confirmados. Publicar el frontend corregido con su propio
    flujo de aprobación; clientes anteriores siguen enviando `{ key }`.
