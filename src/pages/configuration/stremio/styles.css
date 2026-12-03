@@ -17,7 +17,16 @@
 .stremio-login .lat-field,#stremioAddonPassword { padding: .75rem 1rem; }
 .setup-nuvio-brand>img { width: 13rem; height: auto; }
 .stremio-catalog-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1rem; }
-.stremio-catalog-toolbar>p { margin-right: auto; font-size: .8rem; color: rgb(255 255 255/.6); }
+.stremio-catalog-usage { flex: 1 1 18rem; min-width: 0; }
+.stremio-catalog-usage>p { display: grid; gap: .3rem; font-size: .75rem; color: rgb(255 255 255/.6); }
+.stremio-catalog-usage strong { font-size: .85rem; font-weight: 600; color: rgb(255 255 255/.9); }
+.stremio-catalog-usage meter { display: block; width: min(100%,18rem); height: .5rem; margin-top: .5rem; accent-color: #ffd479; }
+.stremio-catalog-usage meter::-webkit-meter-bar { background: rgb(255 255 255/.1); border: 0; border-radius: 1rem; }
+.stremio-catalog-usage meter::-webkit-meter-optimum-value { background: #ffd479; border-radius: 1rem; }
+.stremio-catalog-usage meter::-moz-meter-bar { background: #ffd479; border-radius: 1rem; }
+.stremio-catalog-usage details { margin-top: .45rem; font-size: .7rem; color: rgb(255 255 255/.55); }
+.stremio-catalog-usage summary { width: fit-content; cursor: pointer; }
+.stremio-catalog-usage details p { max-width: 28rem; margin-top: .4rem; line-height: 1.6; }
 .stremio-catalog-blocks { display: grid; gap: 1rem; }
 .stremio-addon-logo { width: 2.25rem; height: 2.25rem; object-fit: contain; flex-shrink: 0; padding: .25rem; border-radius: .6rem; background: rgb(255 255 255/.06); border: 1px solid rgb(255 255 255/.1); }
 .stremio-catalog-block { border: 1px solid rgb(255 255 255/.12); border-radius: 16px; background: rgb(255 255 255/.025); min-width: 0; }

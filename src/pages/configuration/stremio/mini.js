@@ -15,6 +15,20 @@ function toggleBlock(toggle, expanded) {
   block.querySelector('.stremio-block-body').inert = !open;
 }
 
+function renderCatalogUsage(view, selectedCount, availableCount, blocks) {
+  const external = blocks.reduce((sum, block) => sum + block.catalogs.length, 0);
+  const count = view.querySelector('[data-stremio-count]');
+  const selected = view.ownerDocument.createElement('strong');
+  selected.textContent = `${selectedCount} / ${availableCount} listas disponibles en AIOMetadata`;
+  const total = view.ownerDocument.createElement('span');
+  total.textContent = `${selectedCount + external} listas en total · ${external} de otros addons`;
+  count.replaceChildren(selected, total);
+  const meter = view.querySelector('[data-stremio-selection]');
+  meter.max = Math.max(availableCount, 1);
+  meter.value = selectedCount;
+  meter.setAttribute('aria-valuetext', `${selectedCount} de ${availableCount} listas disponibles en AIOMetadata`);
+}
+
 export function mountMiniStremio({ state, root, lifetime, updateUI }) {
   const view = root.querySelector('#stremioCatalogStep');
   let signature;
@@ -30,14 +44,14 @@ export function mountMiniStremio({ state, root, lifetime, updateUI }) {
   };
   const render = () => {
     if (state.stremio.selected === null) synchronize();
-    const chosen = selectedStremioCatalogs(catalogs(), state.stremio.selected);
+    const available = catalogs();
+    const chosen = selectedStremioCatalogs(available, state.stremio.selected);
     const blocks = orderedCatalogBlocks(state).map(block => block.key === 'setup:aiometadata' ? { ...block, logo: view.querySelector('[data-stremio-metadata-logo]').src } : block);
     const names = state.stremio.names || {};
-    const next = JSON.stringify([chosen, blocks, names]);
+    const next = JSON.stringify([chosen, blocks, names, available.length]);
     if (signature === next) return;
     signature = next;
-    const total = chosen.length + blocks.reduce((sum, block) => sum + block.catalogs.length, 0);
-    view.querySelector('[data-stremio-count]').textContent = `${total} filas · ${chosen.length} de AIOMetadata`;
+    renderCatalogUsage(view, chosen.length, available.length, blocks);
     sorting?.clear();
     view.querySelector('[data-stremio-rows]').innerHTML = blocks.map((block, index) => blockMarkup(block, index, { chosen, names, expanded, blockCount: blocks.length })).join('');
     sorting?.refresh();

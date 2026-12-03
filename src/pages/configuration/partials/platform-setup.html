@@ -22,7 +22,14 @@
 </section>
 <section id="stremioCatalogStep" class="step-content" aria-labelledby="stremioCatalogTitle">
   <header class="space-y-2 mb-6"><h2 id="stremioCatalogTitle" class="font-serif text-3xl" tabindex="-1">Organiza tus catálogos</h2><p class="text-sm text-white/60">Ordena las filas de AIOMetadata y la prioridad de tus otros addons.</p></header>
-  <div class="stremio-catalog-toolbar"><p data-stremio-count role="status"></p><button type="button" data-stremio-manage class="lat-capsule-btn solid text-xs"><i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir catálogos</button><button type="button" data-stremio-restore class="lat-capsule-btn glass text-xs">Restablecer</button></div>
+  <div class="stremio-catalog-toolbar">
+    <div class="stremio-catalog-usage">
+      <p data-stremio-count role="status" aria-live="polite" aria-atomic="true"></p>
+      <meter data-stremio-selection min="0" max="1" value="0" aria-label="Listas seleccionadas de las disponibles en AIOMetadata"></meter>
+      <details><summary>¿Cuál es el límite?</summary><p>El límite depende del tamaño de cada addon, no del total de listas. Se comprueba antes de instalar; si se supera, la configuración no se aplica.</p></details>
+    </div>
+    <button type="button" data-stremio-manage class="lat-capsule-btn solid text-xs"><i class="fa-solid fa-plus" aria-hidden="true"></i> Añadir catálogos</button><button type="button" data-stremio-restore class="lat-capsule-btn glass text-xs">Restablecer</button>
+  </div>
   <div data-stremio-rows class="stremio-catalog-blocks"></div>
   <img data-stremio-metadata-logo hidden src="../../../assets/logo/aiometadata.webp" alt="">
 </section>
