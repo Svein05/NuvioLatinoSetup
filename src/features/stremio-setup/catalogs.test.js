@@ -19,10 +19,10 @@ it('hides addons with no home catalogs without deleting installed descriptors', 
   const original = [addon('streams', []), addon('search', [{ id: 'search', type: 'movie', extra: [{ name: 'search', isRequired: true }] }]), addon('catalogs', [{ id: 'home', type: 'movie', name: 'Home' }])];
   const state = { profileAddons: original.map(item => ({ name: item.manifest.name, url: item.transportUrl })), stremio: { originalAddons: original, addonOrder: [original[2].transportUrl, METADATA_BLOCK] } };
   expect(installedCatalogBlocks(state).map(item => item.title)).toEqual(['catalogs']);
-  expect(orderedCatalogBlocks(state).map(item => item.key)).toEqual([original[2].transportUrl, METADATA_BLOCK]);
+  expect(orderedCatalogBlocks(state).map(item => item.key)).toEqual([METADATA_BLOCK, original[2].transportUrl]);
   const metadata = addon('aiometadata', []);
   const ordered = orderStremioDescriptors([metadata, ...original], state);
-  expect(ordered[0]).toBe(original[2]); expect(ordered[1]).toBe(metadata);
+  expect(ordered[0]).toBe(metadata); expect(ordered[1]).toBe(original[2]);
   expect(ordered).toHaveLength(4); expect(state.stremio.originalAddons).toHaveLength(3);
 });
 

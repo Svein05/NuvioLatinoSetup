@@ -79,7 +79,7 @@ it('clears an explicit rejection for a deliberate retry', async () => {
   expect(services.recordCompletion).not.toHaveBeenCalled();
 });
 
-it('blocks demos and oversized generated descriptors before touching Stremio', async () => {
+it('blocks demos and oversized generated manifests before touching Stremio', async () => {
   const { state, services } = fixture();
   state.stremio.session.demo = true;
   await expect(configureStremio(state, services)).rejects.toThrow('Demostración');
@@ -88,6 +88,24 @@ it('blocks demos and oversized generated descriptors before touching Stremio', a
   services.inspectManifest.mockResolvedValue({ manifest: { id: 'aiometadata', catalogs: [{ id: 'tmdb.trending', type: 'movie' }, { id: 'tmdb.trending', type: 'series' }], description: 'x'.repeat(9000) } });
   await expect(configureStremio(state, services)).rejects.toThrow('8 KiB');
   expect(services.writeAddons).not.toHaveBeenCalled();
+});
+
+it.each([8192, 8193])('checks the exact UTF-8 manifest boundary at %i bytes', async bytes => {
+  const { state, services } = fixture();
+  const manifest = { id: 'aiometadata', catalogs: [{ id: 'tmdb.trending', type: 'series' }, { id: 'tmdb.trending', type: 'movie' }], description: 'á🎬' };
+  const initialBytes = new TextEncoder().encode(JSON.stringify(manifest)).length;
+  manifest.description += 'x'.repeat(bytes - initialBytes);
+  services.inspectManifest.mockResolvedValue({ manifest });
+  services.provisionMetadata.mockResolvedValue({ manifestUrl: `https://metadata.example/${'x'.repeat(300)}/manifest.json` });
+  if (bytes === 8192) {
+    await configureStremio(state, services);
+    expect(services.writeAddons).toHaveBeenCalledOnce();
+    expect(services.writeAddons.mock.calls[0][1][0].manifest).toEqual(manifest);
+  } else {
+    await expect(configureStremio(state, services)).rejects.toThrow('2 listas seleccionadas');
+    expect(services.writeAddons).not.toHaveBeenCalled();
+    expect(services.recordCompletion).not.toHaveBeenCalled();
+  }
 });
 
 it.each(['movie', 'series'])('accepts AIOMetadata displayType suffixes for %s without rewriting their routing IDs', async type => {
