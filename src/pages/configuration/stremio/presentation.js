@@ -3,7 +3,6 @@ const COPY = [
   ['#connectionsStep>div:last-child>p', 'Puedes ajustar el registro de vistos por servicio. Trakt se vincula por separado desde Stremio.'],
   ['#step-5>div:first-child h2>span', 'Elige el estilo de tus pósters'],
   ['#step-5>div:first-child>p', 'Personaliza las carátulas de AIOMetadata para Stremio.'],
-  ['#step-5>div.w-full.space-y-3>div:first-child>p', 'Selecciona la apariencia de las carátulas de tus películas y series en AIOMetadata.'],
   ['#keyMdblist~p', 'Conecta MDBList para las calificaciones agregadas y la personalización de pósters de AIOMetadata.'],
   ['#step-6 h2>span', 'Organiza tus addons de Stremio'],
   ['#step-6 h2+p', 'Conserva tus addons y elige el orden que quieres aplicar en Stremio.'],
@@ -24,5 +23,6 @@ export function createPlatformPresentation(root, state) {
       else if (node.innerHTML !== original) node.innerHTML = original;
     }
     root.querySelector('#step-6>div:last-child')?.classList.toggle('stremio-hidden-hint', stremio);
+    root.querySelector('[data-poster-section-heading]')?.toggleAttribute('hidden', stremio);
   };
 }
