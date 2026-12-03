@@ -16,7 +16,7 @@ export function installedCatalogBlocks(state) {
 export function orderedCatalogBlocks(state) {
   const blocks = [{ key: METADATA_BLOCK, title: 'AIOMetadata', logo: state.existingAioAddon?.logo, catalogs: [] }, ...installedCatalogBlocks(state)];
   const available = new Map(blocks.map(block => [block.key, block]));
-  const order = [...new Set([...(state.stremio.addonOrder || []), ...available.keys()])];
+  const order = [...new Set([METADATA_BLOCK, ...(state.stremio.addonOrder || []), ...available.keys()])];
   return order.map(key => available.get(key)).filter(Boolean);
 }
 

@@ -6,6 +6,7 @@ async function enterCatalogs(page, password = 'synthetic-password') {
   await page.route('https://api.strem.io/api/login', route => route.fulfill({ json: { result: { authKey: 'synthetic-only' } } }));
   await page.route('https://api.strem.io/api/addonCollectionGet', route => route.fulfill({ json: { result: { addons: [
     { transportUrl: 'https://catalog.example/manifest.json', manifest: { id: 'catalog', name: 'Catalog addon', catalogs: [{ id: 'home', type: 'movie', name: 'Home' }] } },
+    { transportUrl: 'https://another.example/manifest.json', manifest: { id: 'another', name: 'Another addon', catalogs: [{ id: 'home', type: 'series', name: 'Shows' }] } },
     { transportUrl: 'https://subtitles.example/manifest.json', manifest: { id: 'subtitles', name: 'Subtitle addon', catalogs: [] } },
   ] } } }));
   await page.goto('/configuration/');
@@ -27,10 +28,17 @@ test(`Stremio catalogs are collapsible, reorderable and add-only at ${width}px`,
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   await enterCatalogs(page);
   const blocks = page.locator('[data-block-key]');
-  await expect(blocks).toHaveCount(2);
+  await expect(blocks).toHaveCount(3);
   await expect(blocks.first()).toHaveAttribute('data-expanded', 'false');
   await expect(page.getByText('Subtitle addon', { exact: true })).toHaveCount(0);
   const metadata = page.locator('[data-block-key="setup:aiometadata"]');
+  const usage = page.locator('[data-stremio-count]');
+  await expect(usage).toContainText('28 /');
+  await expect(usage).toContainText('30 listas en total · 2 de otros addons');
+  await expect(page.locator('[data-stremio-selection]')).toHaveJSProperty('value', 28);
+  await expect(metadata).toHaveAttribute('data-block-pinned', '');
+  await expect(metadata.locator('[data-drag-block],[data-block-move]')).toHaveCount(0);
+  await expect(blocks.nth(1).locator('[data-direction="-1"]')).toBeDisabled();
   await expect.poll(() => metadata.locator('img').evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
   await metadata.locator('[data-block-toggle]').click();
   await expect(metadata.locator('[data-row-key]')).toHaveCount(28);
@@ -43,19 +51,25 @@ test(`Stremio catalogs are collapsible, reorderable and add-only at ${width}px`,
   await expect(metadata.locator('[data-row-key]').first()).toContainText('Mi catálogo');
   await metadata.locator('[data-row-remove]').first().click();
   await expect(metadata.locator('[data-row-key]')).toHaveCount(27);
+  await expect(usage).toContainText('29 listas en total · 2 de otros addons');
+  await expect(page.locator('[data-stremio-selection]')).toHaveJSProperty('value', 27);
   await page.locator('[data-stremio-manage]').click();
   const manager = page.locator('#stremioCatalogManager');
   await expect(manager.locator('[type=checkbox]')).toHaveCount(0);
   await manager.locator('[data-catalog-add]').first().click();
   await expect(metadata.locator('[data-row-key]')).toHaveCount(28);
+  await expect(manager.locator('[data-count]')).toContainText('28 /');
   await manager.getByRole('button', { name: 'Listo', exact: true }).click();
-  await metadata.locator('[data-block-move="0"][data-direction="1"]').click();
-  await expect(blocks.last()).toHaveAttribute('data-block-key', 'setup:aiometadata');
+  await blocks.nth(1).locator('[data-direction="1"]').click();
+  await expect(blocks.nth(1)).toHaveAttribute('data-block-key', 'https://another.example/manifest.json');
+  await expect(blocks.first()).toHaveAttribute('data-block-key', 'setup:aiometadata');
   if (width === 1280) {
     await page.locator('[data-stremio-rows]').evaluate(node => Promise.all(node.getAnimations({ subtree: true }).map(animation => animation.finished.catch(() => {}))));
-    await metadata.locator('[data-drag-block]').dragTo(blocks.first().locator('[data-drag-block]'));
+    await blocks.last().locator('[data-drag-block]').dragTo(metadata.locator('[data-block-toggle]'));
     await expect(blocks.first()).toHaveAttribute('data-block-key', 'setup:aiometadata');
   }
+  await page.locator('[data-stremio-restore]').click();
+  await expect(page.locator('[data-stremio-selection]')).toHaveJSProperty('value', 28);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -70,7 +84,10 @@ async function enterFinish(page, password) {
   await page.locator('#keyMdblist').fill('synthetic-mdblist-key');
   await page.locator('#btnValidateApiKeys').click();
   await expect(page.locator('#btnNext')).toBeEnabled();
-  for (let index = 0; index < 3; index++) await page.locator('#btnNext').click();
+  for (let index = 0; index < 3; index++) {
+    await page.locator('#btnNext').click();
+    if (index === 0) await expect(page.locator('[data-poster-section-heading]')).toBeHidden();
+  }
   await expect(page.locator('#stremioFinishStep')).toBeVisible();
 }
 
@@ -114,6 +131,7 @@ test('switching platforms preserves Nuvio isolation and demos never install', as
   await page.locator('#stremioLoginStep [data-setup-change]').click();
   await page.locator('[data-setup-platform="nuvio"]').click();
   await expect(page.locator('#step-1')).toBeVisible();
+  await expect(page.locator('[data-poster-section-heading]')).toHaveJSProperty('hidden', false);
   await page.locator('#step-1 [data-setup-change]').click();
   await expect(page.locator('#platformChoice')).toBeVisible();
   expect(writes).toEqual([]);
