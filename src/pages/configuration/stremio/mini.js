@@ -72,7 +72,7 @@ export function mountMiniStremio({ state, root, lifetime, updateUI }) {
       const values = block ? orderedCatalogBlocks(state).map(item => item.key) : state.stremio.selected;
       const index = Number(block ? move.dataset.blockMove : move.dataset.rowMove);
       const destination = index + Number(move.dataset.direction);
-      if (destination < 0 || destination >= values.length) return;
+      if (destination < 0 || destination >= values.length || (block && (index === 0 || destination === 0))) return;
       const animate = motion.capture(block);
       [values[index], values[destination]] = [values[destination], values[index]];
       if (block) state.stremio.addonOrder = values;

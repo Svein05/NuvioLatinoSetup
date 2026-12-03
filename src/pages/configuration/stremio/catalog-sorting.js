@@ -16,7 +16,8 @@ export function mountCatalogSorting({ view, state, lifetime, changed }) {
     refresh() {
       clear();
       attach(view.querySelector('[data-stremio-rows]'), {
-        draggable: '[data-block-key]', handle: '[data-drag-block]',
+        draggable: '[data-block-key]:not([data-block-pinned])', handle: '[data-drag-block]',
+        onMove: event => !event.related?.hasAttribute('data-block-pinned'),
         onEnd: event => {
           if (event.oldIndex === event.newIndex) return;
           state.stremio.addonOrder = [...event.to.children].map(node => node.dataset.blockKey);
